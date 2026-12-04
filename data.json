@@ -98,7 +98,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-11-27 (n=11)",
+   "asking_src": "local Cars.com scrape 2026-12-04 (n=9)",
    "recent": {
     "value": 258.7,
     "n": 24,
@@ -11452,8 +11452,8 @@
     "hi": 336.7,
     "median_rule": 257.5
    },
-   "asking": 324,
-   "asking_src": "local Cars.com scrape 2026-11-27 (n=8)",
+   "asking": 310,
+   "asking_src": "local Cars.com scrape 2026-12-04 (n=1)",
    "production": {
     "last_my": 2015,
     "world": {
@@ -12380,7 +12380,7 @@
    ]
   }
  },
- "local_feed": "2026-11-30 12:33 \u00b7 Ferrari 458 Italia: n=11 asking\u2248$280k, value\u2248$259k (2026-11-27); Ferrari 458 Spider: n=8 asking\u2248$324k, value\u2248$298k (2026-11-27); Ferrari 812 Superfast: n=62 asking\u2248$540k, value\u2248$498k (2026-11-27); Ferrari 812 GTS: n=61 asking\u2248$817k, value\u2248$784k (2026-11-27)",
+ "local_feed": "2026-12-04 11:06 \u00b7 Ferrari 458 Italia: n=9 asking\u2248$280k, value\u2248$259k (2026-12-04); Ferrari 458 Spider: n=1 asking\u2248$310k, value\u2248$298k (2026-12-04); Ferrari 812 Superfast: local scrape is 7d old \u2014 kept $497.3k; Ferrari 812 GTS: local scrape is 7d old \u2014 kept $784.4k",
  "valuation": {
   "method": "mileage-standardised, time-weighted median of BaT sold comps",
   "adopted": true,
