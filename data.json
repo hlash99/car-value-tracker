@@ -84,7 +84,7 @@
     "bull": 0.07,
     "bear": 0.0
    },
-   "asking": 280,
+   "asking": 291,
    "sold": 234,
    "factor": 0.912,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-458_italia&maximum_distance=all&zip=94027",
@@ -98,7 +98,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-12-04 (n=9)",
+   "asking_src": "local Cars.com scrape 2026-12-05 (n=3)",
    "recent": {
     "value": 258.7,
     "n": 24,
@@ -11452,8 +11452,8 @@
     "hi": 337.2,
     "median_rule": 257.5
    },
-   "asking": 310,
-   "asking_src": "local Cars.com scrape 2026-12-04 (n=1)",
+   "asking": 300,
+   "asking_src": "local Cars.com scrape 2026-12-05 (n=3)",
    "production": {
     "last_my": 2015,
     "world": {
@@ -12380,7 +12380,7 @@
    ]
   }
  },
- "local_feed": "2026-12-04 11:06 \u00b7 Ferrari 458 Italia: n=9 asking\u2248$280k, value\u2248$259k (2026-12-04); Ferrari 458 Spider: n=1 asking\u2248$310k, value\u2248$298k (2026-12-04); Ferrari 812 Superfast: local scrape is 7d old \u2014 kept $497.3k; Ferrari 812 GTS: local scrape is 7d old \u2014 kept $784.4k",
+ "local_feed": "2026-12-05 22:46 \u00b7 Ferrari 458 Italia: n=3 asking\u2248$291k, value\u2248$259k (2026-12-05); Ferrari 458 Spider: n=3 asking\u2248$300k, value\u2248$298k (2026-12-05); Ferrari 812 Superfast: local scrape is 8d old \u2014 kept $497.3k; Ferrari 812 GTS: local scrape is 8d old \u2014 kept $784.4k",
  "valuation": {
   "method": "mileage-standardised, time-weighted median of BaT sold comps",
   "adopted": true,
