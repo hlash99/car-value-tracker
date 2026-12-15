@@ -432,8 +432,9 @@ BAT_CARS = {
     # (the Spyder followed the coupe in 2020), so no year before 2020 exists.
     # The projection uses the default damped 5-yr rate (capped at -6%/yr).
     "Lamborghini Huracan EVO RWD Coupe": {
-        "url": "https://bringatrailer.com/lamborghini/huracan/",
-        "url_candidates": ["https://bringatrailer.com/lamborghini/huracan-evo/",
+        "url": "https://bringatrailer.com/lamborghini/huaracan/",
+        "url_candidates": ["https://bringatrailer.com/lamborghini/huaracan/",  # BaT's own spelling
+                           "https://bringatrailer.com/lamborghini/huracan-evo/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
@@ -441,7 +442,7 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-lp-610-4/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
         "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
-                     "slug_re": r"(?i)hurac"},
+                     "slug_re": r"(?i)hu[a-z]*racan"},
         "color": "#9ACD32",
         "blurb": "2020-24 Huracan EVO RWD coupe - 5.2 V10, 610 hp, rear-drive, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd"],
@@ -450,8 +451,9 @@ BAT_CARS = {
         "maint": 5,
     },
     "Lamborghini Huracan EVO RWD Spyder": {
-        "url": "https://bringatrailer.com/lamborghini/huracan/",
-        "url_candidates": ["https://bringatrailer.com/lamborghini/huracan-evo/",
+        "url": "https://bringatrailer.com/lamborghini/huaracan/",
+        "url_candidates": ["https://bringatrailer.com/lamborghini/huaracan/",  # BaT's own spelling
+                           "https://bringatrailer.com/lamborghini/huracan-evo/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
@@ -459,7 +461,7 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-lp-610-4/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
         "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
-                     "slug_re": r"(?i)hurac"},
+                     "slug_re": r"(?i)hu[a-z]*racan"},
         "color": "#7B61FF",
         "blurb": "2020-24 Huracan EVO RWD Spyder - the soft-top rear-drive V10, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd", "spyder"],
