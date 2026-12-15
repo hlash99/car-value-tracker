@@ -31,6 +31,7 @@ import time
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bat_history import _get as bat_get  # noqa: E402
 from bat_history import (fetch_all_completed, parse_sold, annual_medians, cagr,  # noqa: E402
                          listing_odometer, listing_details, odometer_from_details)
 import forum_asks  # noqa: E402
@@ -437,6 +438,8 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
+        "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
+                     "href_re": r"bringatrailer\.com/lamborghini/(huracan[\w-]*)/"},
         "color": "#9ACD32",
         "blurb": "2020-24 Huracan EVO RWD coupe - 5.2 V10, 610 hp, rear-drive, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd"],
@@ -451,6 +454,8 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
+        "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
+                     "href_re": r"bringatrailer\.com/lamborghini/(huracan[\w-]*)/"},
         "color": "#7B61FF",
         "blurb": "2020-24 Huracan EVO RWD Spyder - the soft-top rear-drive V10, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd", "spyder"],
@@ -827,11 +832,26 @@ def collect(cfg, cache, budget, flags=None):
         # candidate page is read and their sales merged on listing URL; pages
         # that fail are skipped. cfg["url"] becomes the first page that worked,
         # for the page's BaT link. Fails only if none of them can be read.
-        items, seen, ok = [], set(), []
-        for u in cfg["url_candidates"]:
+        # 2026-12-15: none of the guessed slugs opened either, so the make page
+        # (e.g. /lamborghini/) is also read for every model link matching
+        # `discover`, and those pages are tried too.
+        cands = list(cfg["url_candidates"])
+        disc = cfg.get("discover")
+        if disc:
+            try:
+                html = bat_get(disc["make_url"])
+                for slug in re.findall(disc["href_re"], html):
+                    u = disc["make_url"].rstrip("/") + "/" + slug + "/"
+                    if u not in cands:
+                        cands.append(u)
+            except Exception as e:
+                cfg["discover_error"] = f"{type(e).__name__}: {e}"[:120]
+        items, seen, ok, errs = [], set(), [], []
+        for u in cands:
             try:
                 got, _ = fetch_all_completed(u)
-            except Exception:
+            except Exception as e:
+                errs.append(f"{u.rstrip('/').rsplit('/', 1)[-1]}={type(e).__name__}:{str(e)[:40]}")
                 continue
             ok.append(u)
             for it in got:
@@ -839,7 +859,8 @@ def collect(cfg, cache, budget, flags=None):
                     seen.add(it.get("url"))
                     items.append(it)
         if not ok:
-            raise RuntimeError("no BaT model page could be read")
+            raise RuntimeError("no BaT model page could be read: " + "; ".join(errs)
+                               + (f"; make page {cfg['discover_error']}" if cfg.get("discover_error") else ""))
         cfg["url"] = ok[0]
         cfg["urls_ok"] = ok
     else:
@@ -1345,7 +1366,8 @@ def main():
         try:
             all_sold, driven = collect(cfg, cache, budget, flags)
         except Exception as e:                      # keep last-good on any failure
-            log.append(f"{name}: FAILED ({type(e).__name__})")
+            log.append(f"{name}: FAILED ({type(e).__name__})"
+                       + (f" {str(e)[:400]}" if cfg.get("url_candidates") else ""))
             continue
         if len(all_sold) < 8:
             log.append(f"{name}: only {len(all_sold)} comps, skipped")
