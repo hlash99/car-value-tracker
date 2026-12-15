@@ -441,6 +441,7 @@ BAT_CARS = {
         "first_my": 2020,
         "pin_plot": True,
         "min_comps": 2,       # BaT has few of these (5 coupe, 2 Spyder sold by Dec 2026)
+        "year_min_n": 1,      # so a year with one sale still plots
         "note": ("Few BaT sales so far: rear-drive EVOs rarely come up and many end unsold, so the trend and projection are a rough guide. Model launched MY2020."),
     },
     "Lamborghini Huracan EVO RWD Spyder": {
@@ -454,6 +455,7 @@ BAT_CARS = {
         "first_my": 2020,
         "pin_plot": True,
         "min_comps": 2,       # BaT has few of these (5 coupe, 2 Spyder sold by Dec 2026)
+        "year_min_n": 1,      # so a year with one sale still plots
         "note": ("Few BaT sales so far: rear-drive EVOs rarely come up and many end unsold, so the trend and projection are a rough guide. Model launched MY2020."),
     },
 }
@@ -1379,7 +1381,10 @@ def main():
             log.append(f"{name}: only {len(all_sold)} comps, skipped")
             continue
 
-        s_all = annual_medians(all_sold)
+        # A thin car (year_min_n=1) uses single-sale years, and its line starts
+        # at its first sale rather than copying that price back to launch.
+        ymn = cfg.get("year_min_n", 2)
+        s_all = annual_medians(all_sold, min_n=ymn)
         series_by_car[name] = s_all
         sales[name] = (all_sold, cfg)
         if cfg.get("dashboard") is False:
@@ -1391,7 +1396,10 @@ def main():
             log.append(f"{name}: CSV only")
             continue
         s_drv = annual_medians(driven)
-        hist = to_hist(s_all, years, cfg.get("first_my"))
+        start = cfg.get("first_my")
+        if ymn < 2 and s_all:
+            start = max(start or 0, s_all[0]["year"])
+        hist = to_hist(s_all, years, start)
         if not hist:
             log.append(f"{name}: no usable annual medians")
             continue
@@ -1456,7 +1464,7 @@ def main():
             "n_comps": len(all_sold),
             "appr": appr,
             "appr_n": appr_n,
-            "annual": annual_detail(all_sold),
+            "annual": annual_detail(all_sold, min_n=ymn),
             "bat_url": cfg["url"],
         })
         if cfg.get("mileage_adj"):
