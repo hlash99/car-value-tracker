@@ -39,5 +39,8 @@ cars from `data.json`, so no number is hard-coded here.
   C8 classifieds asks (`scripts/forum_asks.py`; wanted/sold/new, Z07, aero/wing and Florida cars
   skipped), each scaled to 30k miles and × 0.86 for ask-to-sold.
   Its projection is depreciation (base −6%/yr, bear −10%, bull −2%); see the page's methodology note.
+- **Lamborghini Huracán EVO RWD** (added Dec 2026): coupe and Spyder as two separate series, both BaT sold
+  medians filtered on "EVO RWD" titles from the shared Huracán page (AWD EVO, LP580-2, Tecnica, STO and
+  Super Trofeo fall out). Built MY2020–24, so history starts in 2020; projections use the default damped rate.
 
 Not investment advice.

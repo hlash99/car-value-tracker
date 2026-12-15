@@ -420,6 +420,33 @@ BAT_CARS = {
                          r"high[- ]?wing", r"\bwing\b"],
         "maint": 3,
     },
+    # Huracan EVO RWD, coupe and Spyder as separate series (added 2026-12-15 at
+    # his ask). BaT titles these "2021 Lamborghini Huracan EVO RWD Coupe" /
+    # "... EVO RWD Spyder", on the shared /lamborghini/huracan/ page, so
+    # "evo" + "rwd" picks the car and the body word splits it. That drops the
+    # AWD EVO, the earlier LP580-2 RWD (no "EVO"), Tecnica, STO, Sterrato and
+    # Performante by construction; the Super Trofeo EVO race car is excluded by
+    # name as a guard. The $120k floor clears wheels and parts. Built MY2020-24
+    # (the Spyder followed the coupe in 2020), so no year before 2020 exists.
+    # The projection uses the default damped 5-yr rate (capped at -6%/yr).
+    "Lamborghini Huracan EVO RWD Coupe": {
+        "url": "https://bringatrailer.com/lamborghini/huracan/",
+        "color": "#9ACD32",
+        "blurb": "2020-24 Huracan EVO RWD coupe - 5.2 V10, 610 hp, rear-drive, seven-speed DCT.",
+        "spec": {"include": ["evo", "rwd"],
+                 "exclude": ["spyder", "spider", "trofeo", "replica", "kit car"],
+                 "year_min": 2020, "year_max": 2024, "lo": 120000, "hi": 700000},
+        "maint": 5,
+    },
+    "Lamborghini Huracan EVO RWD Spyder": {
+        "url": "https://bringatrailer.com/lamborghini/huracan/",
+        "color": "#7B61FF",
+        "blurb": "2020-24 Huracan EVO RWD Spyder - the soft-top rear-drive V10, seven-speed DCT.",
+        "spec": {"include": ["evo", "rwd", "spyder"],
+                 "exclude": ["trofeo", "replica", "kit car"],
+                 "year_min": 2020, "year_max": 2024, "lo": 120000, "hi": 700000},
+        "maint": 5,
+    },
 }
 
 
