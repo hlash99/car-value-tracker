@@ -422,7 +422,8 @@ BAT_CARS = {
     },
     # Huracan EVO RWD, coupe and Spyder as separate series (added 2026-12-15 at
     # his ask). BaT titles these "2021 Lamborghini Huracan EVO RWD Coupe" /
-    # "... EVO RWD Spyder", on the shared /lamborghini/huracan/ page, so
+    # "... EVO RWD Spyder". BaT's model-page slug is not certain from here, so
+    # several candidate pages are read and merged (see collect()), and
     # "evo" + "rwd" picks the car and the body word splits it. That drops the
     # AWD EVO, the earlier LP580-2 RWD (no "EVO"), Tecnica, STO, Sterrato and
     # Performante by construction; the Super Trofeo EVO race car is excluded by
@@ -431,6 +432,11 @@ BAT_CARS = {
     # The projection uses the default damped 5-yr rate (capped at -6%/yr).
     "Lamborghini Huracan EVO RWD Coupe": {
         "url": "https://bringatrailer.com/lamborghini/huracan/",
+        "url_candidates": ["https://bringatrailer.com/lamborghini/huracan-evo/",
+                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
+                           "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
+                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
+                           "https://bringatrailer.com/lamborghini/huracan/"],
         "color": "#9ACD32",
         "blurb": "2020-24 Huracan EVO RWD coupe - 5.2 V10, 610 hp, rear-drive, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd"],
@@ -440,6 +446,11 @@ BAT_CARS = {
     },
     "Lamborghini Huracan EVO RWD Spyder": {
         "url": "https://bringatrailer.com/lamborghini/huracan/",
+        "url_candidates": ["https://bringatrailer.com/lamborghini/huracan-evo/",
+                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
+                           "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
+                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
+                           "https://bringatrailer.com/lamborghini/huracan/"],
         "color": "#7B61FF",
         "blurb": "2020-24 Huracan EVO RWD Spyder - the soft-top rear-drive V10, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd", "spyder"],
@@ -810,7 +821,29 @@ def page_flags(s, cache, flags, budget, patterns):
 def collect(cfg, cache, budget, flags=None):
     """Sold comps for one car, honouring any_of by merging passes on URL, plus
     the driven subset (DRIVEN_BAND on the listing-page odometer)."""
-    items, _ = fetch_all_completed(cfg["url"])
+    if cfg.get("url_candidates"):
+        # Where BaT's model-page slug is not known for sure (the Huracan EVO
+        # RWD, 2026-12-15: /lamborghini/huracan/ returned an HTTP error), every
+        # candidate page is read and their sales merged on listing URL; pages
+        # that fail are skipped. cfg["url"] becomes the first page that worked,
+        # for the page's BaT link. Fails only if none of them can be read.
+        items, seen, ok = [], set(), []
+        for u in cfg["url_candidates"]:
+            try:
+                got, _ = fetch_all_completed(u)
+            except Exception:
+                continue
+            ok.append(u)
+            for it in got:
+                if it.get("url") not in seen:
+                    seen.add(it.get("url"))
+                    items.append(it)
+        if not ok:
+            raise RuntimeError("no BaT model page could be read")
+        cfg["url"] = ok[0]
+        cfg["urls_ok"] = ok
+    else:
+        items, _ = fetch_all_completed(cfg["url"])
     alts = cfg.get("any_of") or [None]
     merged = {}
     for alt in alts:
@@ -1441,6 +1474,8 @@ def main():
         note = f"{name}: {len(all_sold)} comps"
         if car.get("driven"):
             note += f", {len(driven)} driven"
+        if cfg.get("urls_ok"):
+            note += " from " + ", ".join(u.rstrip("/").rsplit("/", 1)[-1] for u in cfg["urls_ok"])
         log.append(note)
 
     # Cars whose history stays on Cars.com but whose value now follows recent sales.
