@@ -437,6 +437,8 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
+                           "https://bringatrailer.com/lamborghini/huracan-lp610-4/",
+                           "https://bringatrailer.com/lamborghini/huracan-lp-610-4/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
         "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
                      "slug_re": r"(?i)hurac"},
@@ -453,6 +455,8 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
+                           "https://bringatrailer.com/lamborghini/huracan-lp610-4/",
+                           "https://bringatrailer.com/lamborghini/huracan-lp-610-4/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
         "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
                      "slug_re": r"(?i)hurac"},
@@ -841,8 +845,14 @@ def collect(cfg, cache, budget, flags=None):
             try:
                 html = bat_get(disc["make_url"])
                 make = disc["make_url"].rstrip("/").rsplit("/", 1)[-1]
-                slugs = sorted(set(re.findall(r"/" + make + r"/([A-Za-z0-9%-]+)/", html)))
+                # BaT often embeds its links in JSON with escaped slashes (\/).
+                slugs = sorted(set(re.findall(r"\\?/" + make + r"\\?/([A-Za-z0-9%-]+)\\?/", html)))
                 cfg["make_slugs"] = slugs
+                # Where the model is named on the page, keep a little context
+                # around it so a failed run still shows how BaT links it.
+                ctx = [html[max(0, m.start() - 60):m.end() + 40]
+                       for m in re.finditer(disc["slug_re"], html)][:3]
+                cfg["make_ctx"] = " || ".join(re.sub(r"\s+", " ", c) for c in ctx)
                 for slug in slugs:
                     if not re.search(disc["slug_re"], slug):
                         continue
@@ -866,7 +876,8 @@ def collect(cfg, cache, budget, flags=None):
         if not ok:
             raise RuntimeError("no BaT model page could be read: " + "; ".join(errs)
                                + (f"; make page {cfg['discover_error']}" if cfg.get("discover_error") else "")
-                               + f"; make-page model slugs: {','.join(cfg.get('make_slugs') or []) or 'none'}")
+                               + f"; make-page model slugs: {','.join(cfg.get('make_slugs') or []) or 'none'}"
+                               + f"; context: {cfg.get('make_ctx') or 'none'}")
         cfg["url"] = ok[0]
         cfg["urls_ok"] = ok
     else:
@@ -1373,7 +1384,7 @@ def main():
             all_sold, driven = collect(cfg, cache, budget, flags)
         except Exception as e:                      # keep last-good on any failure
             log.append(f"{name}: FAILED ({type(e).__name__})"
-                       + (f" {str(e)[:900]}" if cfg.get("url_candidates") else ""))
+                       + (f" {str(e)[:1500]}" if cfg.get("url_candidates") else ""))
             continue
         if len(all_sold) < 8:
             log.append(f"{name}: only {len(all_sold)} comps, skipped")
