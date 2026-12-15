@@ -439,7 +439,7 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
         "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
-                     "slug_re": r"hurac"},
+                     "slug_re": r"(?i)hurac"},
         "color": "#9ACD32",
         "blurb": "2020-24 Huracan EVO RWD coupe - 5.2 V10, 610 hp, rear-drive, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd"],
@@ -455,7 +455,7 @@ BAT_CARS = {
                            "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
                            "https://bringatrailer.com/lamborghini/huracan/"],
         "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
-                     "slug_re": r"hurac"},
+                     "slug_re": r"(?i)hurac"},
         "color": "#7B61FF",
         "blurb": "2020-24 Huracan EVO RWD Spyder - the soft-top rear-drive V10, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd", "spyder"],
@@ -841,7 +841,7 @@ def collect(cfg, cache, budget, flags=None):
             try:
                 html = bat_get(disc["make_url"])
                 make = disc["make_url"].rstrip("/").rsplit("/", 1)[-1]
-                slugs = sorted(set(re.findall(r"/" + make + r"/([a-z0-9%-]+)/", html)))
+                slugs = sorted(set(re.findall(r"/" + make + r"/([A-Za-z0-9%-]+)/", html)))
                 cfg["make_slugs"] = slugs
                 for slug in slugs:
                     if not re.search(disc["slug_re"], slug):
