@@ -423,9 +423,8 @@ BAT_CARS = {
     },
     # Huracan EVO RWD, coupe and Spyder as separate series (added 2026-12-15 at
     # his ask). BaT titles these "2021 Lamborghini Huracan EVO RWD Coupe" /
-    # "... EVO RWD Spyder". BaT's model-page slug is not certain from here, so
-    # several candidate pages are read and merged (see collect()), and
-    # "evo" + "rwd" picks the car and the body word splits it. That drops the
+    # "... EVO RWD Spyder". BaT spells the model page /lamborghini/huaracan/
+    # (found from its Lamborghini make page, 2026-12-15). "evo" + "rwd" picks the car and the body word splits it. That drops the
     # AWD EVO, the earlier LP580-2 RWD (no "EVO"), Tecnica, STO, Sterrato and
     # Performante by construction; the Super Trofeo EVO race car is excluded by
     # name as a guard. The $120k floor clears wheels and parts. Built MY2020-24
@@ -433,43 +432,29 @@ BAT_CARS = {
     # The projection uses the default damped 5-yr rate (capped at -6%/yr).
     "Lamborghini Huracan EVO RWD Coupe": {
         "url": "https://bringatrailer.com/lamborghini/huaracan/",
-        "url_candidates": ["https://bringatrailer.com/lamborghini/huaracan/",  # BaT's own spelling
-                           "https://bringatrailer.com/lamborghini/huracan-evo/",
-                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
-                           "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
-                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
-                           "https://bringatrailer.com/lamborghini/huracan-lp610-4/",
-                           "https://bringatrailer.com/lamborghini/huracan-lp-610-4/",
-                           "https://bringatrailer.com/lamborghini/huracan/"],
-        "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
-                     "slug_re": r"(?i)hu[a-z]*racan"},
         "color": "#9ACD32",
         "blurb": "2020-24 Huracan EVO RWD coupe - 5.2 V10, 610 hp, rear-drive, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd"],
                  "exclude": ["spyder", "spider", "trofeo", "replica", "kit car"],
                  "year_min": 2020, "year_max": 2024, "lo": 120000, "hi": 700000},
         "maint": 5,
-        "debug_titles": "evo",
+        "first_my": 2020,
+        "pin_plot": True,
+        "min_comps": 2,       # BaT has few of these (5 coupe, 2 Spyder sold by Dec 2026)
+        "note": ("Few BaT sales so far: rear-drive EVOs rarely come up and many end unsold, so the trend and projection are a rough guide. Model launched MY2020."),
     },
     "Lamborghini Huracan EVO RWD Spyder": {
         "url": "https://bringatrailer.com/lamborghini/huaracan/",
-        "url_candidates": ["https://bringatrailer.com/lamborghini/huaracan/",  # BaT's own spelling
-                           "https://bringatrailer.com/lamborghini/huracan-evo/",
-                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd/",
-                           "https://bringatrailer.com/lamborghini/huracan-evo-spyder/",
-                           "https://bringatrailer.com/lamborghini/huracan-evo-rwd-spyder/",
-                           "https://bringatrailer.com/lamborghini/huracan-lp610-4/",
-                           "https://bringatrailer.com/lamborghini/huracan-lp-610-4/",
-                           "https://bringatrailer.com/lamborghini/huracan/"],
-        "discover": {"make_url": "https://bringatrailer.com/lamborghini/",
-                     "slug_re": r"(?i)hu[a-z]*racan"},
         "color": "#7B61FF",
         "blurb": "2020-24 Huracan EVO RWD Spyder - the soft-top rear-drive V10, seven-speed DCT.",
         "spec": {"include": ["evo", "rwd", "spyder"],
                  "exclude": ["trofeo", "replica", "kit car"],
                  "year_min": 2020, "year_max": 2024, "lo": 120000, "hi": 700000},
         "maint": 5,
-        "debug_titles": "evo",
+        "first_my": 2020,
+        "pin_plot": True,
+        "min_comps": 2,       # BaT has few of these (5 coupe, 2 Spyder sold by Dec 2026)
+        "note": ("Few BaT sales so far: rear-drive EVOs rarely come up and many end unsold, so the trend and projection are a rough guide. Model launched MY2020."),
     },
 }
 
@@ -886,12 +871,6 @@ def collect(cfg, cache, budget, flags=None):
         cfg["urls_ok"] = ok
     else:
         items, _ = fetch_all_completed(cfg["url"])
-    if cfg.get("debug_titles"):
-        # Temporary: list every BaT result whose title has this word, so a car
-        # with few comps shows whether the filter or BaT is the reason.
-        w = cfg["debug_titles"].lower()
-        cfg["_debug"] = [f"{(it.get('title') or '')[:70]} | {(it.get('sold_text') or '')[:28]}"
-                         for it in items if w in (it.get("title") or "").lower()]
     alts = cfg.get("any_of") or [None]
     merged = {}
     for alt in alts:
@@ -1396,11 +1375,8 @@ def main():
             log.append(f"{name}: FAILED ({type(e).__name__})"
                        + (f" {str(e)[:1500]}" if cfg.get("url_candidates") else ""))
             continue
-        if len(all_sold) < 8:
-            log.append(f"{name}: only {len(all_sold)} comps, skipped"
-                       + (f" | {len(cfg.get('_debug') or [])} titles with "
-                          f"'{cfg['debug_titles']}': " + " ;; ".join(cfg.get("_debug") or [])
-                          if cfg.get("debug_titles") else ""))
+        if len(all_sold) < cfg.get("min_comps", 8):
+            log.append(f"{name}: only {len(all_sold)} comps, skipped")
             continue
 
         s_all = annual_medians(all_sold)
