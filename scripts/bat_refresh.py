@@ -442,6 +442,10 @@ BAT_CARS = {
         "pin_plot": True,
         "min_comps": 2,       # BaT has few of these (5 coupe, 2 Spyder sold by Dec 2026)
         "year_min_n": 1,      # so a year with one sale still plots
+        # Hassan, Dec 15: clean titles only. Read from each sale's Listing Details.
+        "page_exclude": [r"\b(salvage|rebuilt|reconstructed|branded|flood|junk|lemon)\b[^|]{0,25}\btitle",
+                         r"\btitle\b[^|]{0,30}\b(salvage|rebuilt|reconstructed|branded|flood)",
+                         r"\bTMU\b", r"not actual mileage"],
         "note": ("Few BaT sales so far: rear-drive EVOs rarely come up and many end unsold, so the trend and projection are a rough guide. Model launched MY2020."),
     },
     "Lamborghini Huracan EVO RWD Spyder": {
@@ -456,6 +460,10 @@ BAT_CARS = {
         "pin_plot": True,
         "min_comps": 2,       # BaT has few of these (5 coupe, 2 Spyder sold by Dec 2026)
         "year_min_n": 1,      # so a year with one sale still plots
+        # Hassan, Dec 15: clean titles only. Read from each sale's Listing Details.
+        "page_exclude": [r"\b(salvage|rebuilt|reconstructed|branded|flood|junk|lemon)\b[^|]{0,25}\btitle",
+                         r"\btitle\b[^|]{0,30}\b(salvage|rebuilt|reconstructed|branded|flood)",
+                         r"\bTMU\b", r"not actual mileage"],
         "note": ("Few BaT sales so far: rear-drive EVOs rarely come up and many end unsold, so the trend and projection are a rough guide. Model launched MY2020."),
     },
 }
