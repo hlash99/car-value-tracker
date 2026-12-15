@@ -449,6 +449,7 @@ BAT_CARS = {
                  "exclude": ["spyder", "spider", "trofeo", "replica", "kit car"],
                  "year_min": 2020, "year_max": 2024, "lo": 120000, "hi": 700000},
         "maint": 5,
+        "debug_titles": "evo",
     },
     "Lamborghini Huracan EVO RWD Spyder": {
         "url": "https://bringatrailer.com/lamborghini/huaracan/",
@@ -468,6 +469,7 @@ BAT_CARS = {
                  "exclude": ["trofeo", "replica", "kit car"],
                  "year_min": 2020, "year_max": 2024, "lo": 120000, "hi": 700000},
         "maint": 5,
+        "debug_titles": "evo",
     },
 }
 
@@ -884,6 +886,12 @@ def collect(cfg, cache, budget, flags=None):
         cfg["urls_ok"] = ok
     else:
         items, _ = fetch_all_completed(cfg["url"])
+    if cfg.get("debug_titles"):
+        # Temporary: list every BaT result whose title has this word, so a car
+        # with few comps shows whether the filter or BaT is the reason.
+        w = cfg["debug_titles"].lower()
+        cfg["_debug"] = [f"{(it.get('title') or '')[:70]} | {(it.get('sold_text') or '')[:28]}"
+                         for it in items if w in (it.get("title") or "").lower()]
     alts = cfg.get("any_of") or [None]
     merged = {}
     for alt in alts:
@@ -1389,7 +1397,10 @@ def main():
                        + (f" {str(e)[:1500]}" if cfg.get("url_candidates") else ""))
             continue
         if len(all_sold) < 8:
-            log.append(f"{name}: only {len(all_sold)} comps, skipped")
+            log.append(f"{name}: only {len(all_sold)} comps, skipped"
+                       + (f" | {len(cfg.get('_debug') or [])} titles with "
+                          f"'{cfg['debug_titles']}': " + " ;; ".join(cfg.get("_debug") or [])
+                          if cfg.get("debug_titles") else ""))
             continue
 
         s_all = annual_medians(all_sold)
