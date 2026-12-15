@@ -41,6 +41,8 @@ cars from `data.json`, so no number is hard-coded here.
   Its projection is depreciation (base −6%/yr, bear −10%, bull −2%); see the page's methodology note.
 - **Lamborghini Huracán EVO RWD** (added Dec 2026): coupe and Spyder as two separate series, both BaT sold
   medians filtered on "EVO RWD" titles from the shared Huracán page (AWD EVO, LP580-2, Tecnica, STO and
-  Super Trofeo fall out). Built MY2020–24, so history starts in 2020; projections use the default damped rate.
+  Super Trofeo fall out). BaT's page is `/lamborghini/huaracan/` (its spelling). Sales are thin (5 coupe,
+  2 Spyder by Dec 2026), so these two use `min_comps: 2` and `year_min_n: 1`: single-sale years plot, the
+  line starts at the first sale, and the page notes the trend is rough. Projections use the default damped rate.
 
 Not investment advice.
