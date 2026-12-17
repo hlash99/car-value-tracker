@@ -5,6 +5,9 @@
 <meta name="theme-color" content="#080d17">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exotic Car Value Tracker — 6-yr history & 5-yr projection</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🏎️</text></svg>'>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Six-year price history and five-year projections for 29 collector cars, from real sales.">
 <style>
   :root{
     --bg:#080d17;--surface:#111a2a;--line:rgba(255,255,255,.08);--ink:#eef3fb;--muted:#93a4ba;
@@ -235,7 +238,23 @@
   .js-reveal .reveal.in{opacity:1;transform:none}
 
   @media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .colbtn{display:none}
   @media(max-width:560px){
+    /* key columns only: car, value, 10-yr, net cost to hold (plus whatever it is sorted by) */
+    .colbtn{display:inline-block;margin:0 0 8px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font:inherit;font-size:12px}
+    #valTable:not(.allcols) :is(.c-maint,.c-w5,.c-deal,.c-vs):not(.c-sort){display:none}
+    #valTable :is(th,td){padding:8px 6px}
+    #valTable .c-name{max-width:112px;overflow-wrap:anywhere}
+    #valTable:not(.allcols) :is(th,td,.sub){white-space:normal}
+    #valTable:not(.allcols) .sub{font-size:11px;line-height:1.35}
+    #valTable:not(.allcols) :is(th,td){padding:8px 4px}
+    #valTable:not(.allcols) th{letter-spacing:0;font-size:10.5px}
+    #valTable:not(.allcols) td:is(.c-w5,.c-w10) .sub:not(.alt){display:none}
+    #valTable:not(.allcols) .c-name{min-width:112px;max-width:112px;overflow-wrap:break-word}
+    #valTable:not(.allcols) td.c-name *{white-space:normal;min-width:0}
+    #valTable:not(.allcols) .carcell{gap:5px}
+    #valTable:not(.allcols) td .sub:not(.alt){font-size:10.5px}
+    #valTable.allcols .c-name{position:sticky;left:0;z-index:2;background:#0e1726}
     .wrap{padding:0 12px 56px}
     header.top{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
     header.top h1{font-size:15.5px}
@@ -268,7 +287,6 @@
   <h1><span class="ico">🏎️</span> <span class="grad">Exotic Car Value Tracker</span></h1>
   <div style="display:flex;gap:14px;align-items:center">
     <span class="updchip"><span class="pulse"></span><span class="upd" id="updated">loading…</span></span>
-    <a href="https://hlash99.github.io/" class="upd">← dashboard</a>
   </div>
 </header>
 <div class="wrap">
@@ -308,6 +326,7 @@
 
   <section class="blk" data-blk="cards"><h3><span class="grip" draggable="true" title="Drag to reorder">⠿</span><span class="ht">Current values &amp; appreciation</span><button class="clps" title="Collapse / expand">▾</button></h3>
   <div class="bwrap">
+    <button class="colbtn" id="colBtn" type="button" aria-pressed="false">Show all columns</button>
     <div class="tablescroll"><table id="valTable"></table></div>
     <div class="tnote" id="valNote"></div>
     <p class="tnote" id="pricer" style="display:none">Price one car:
@@ -1032,6 +1051,8 @@ function initPricer(){
       +"% of those sales. \u00b1 under a value is its 80% band. The C8 Z06 keeps its own mileage-adjusted, ask-blended value.";
   }
 }
+$("#colBtn").onclick=e=>{const on=$("#valTable").classList.toggle("allcols");
+  e.currentTarget.textContent=on?"Show key columns":"Show all columns"; e.currentTarget.setAttribute("aria-pressed",on);};
 function renderTable(){
   const cols=valCols(), rows=sortedRows();
   let h="<thead><tr>";
@@ -1075,6 +1096,8 @@ function renderTable(){
   });
   h+="</tbody>";
   const t=$("#valTable"); t.innerHTML=h;
+  // tag every cell with its column so the phone view can show just the ones that matter
+  [...t.rows].forEach(tr=>[...tr.cells].forEach((td,i)=>{ if(cols[i]) td.classList.add("c-"+cols[i].key, ...(cols[i].key===state.sortBy?["c-sort"]:[])); }));
 
   t.querySelectorAll("th.sortable").forEach(th=>th.onclick=()=>{
     const k=th.dataset.k;
@@ -1527,13 +1550,18 @@ function renderRef(){
     const label = si >= 0 ? (ths[si].childNodes[0] ? ths[si].childNodes[0].textContent : '') : '';
     let names = [];
     try{ names = sortedRows().slice(0, 3).map(r => r.name); }catch(e){ return; }
+    // "10-yr" windows are often shorter: show the years each figure really covers
+    const sk = si >= 0 ? ths[si].dataset.k : '';
+    const span = n => { if(sk !== 'w5' && sk !== 'w10') return '';
+      const r = rowData(n), w = r[sk]; if(!w) return '';
+      return `<div class="n" style="opacity:.8">over ${(+w.span_years).toFixed(1)} yrs${isThin(w, r.n) ? ' · thin data' : ''}</div>`; };
     const medals = ['🥇','🥈','🥉'];
     let html = '';
     names.forEach((n, i) => {
       const h = headline(rows[i] && rows[i].cells[si]) || { txt: '—', cls: '' };
       const col = (D && D.cars[n] && D.cars[n].color) || '#ff8a3d';
       html += `<div class="kpi"><div class="k" title="${esc(label)}">#${i+1} · ${esc(label)}</div>` +
-        `<div class="v ${h.cls}" data-k="p${i}" data-t="${esc(h.txt)}"></div>` +
+        `<div class="v ${h.cls}" data-k="p${i}" data-t="${esc(h.txt)}"></div>` + span(n) +
         `<div class="n"><span class="dot" style="background:${esc(col)}"></span><span class="medal">${medals[i]}</span><span title="${esc(n)}">${esc(n)}</span></div></div>`;
     });
     let nCars = 0; try{ nCars = carList().length; }catch(e){}
