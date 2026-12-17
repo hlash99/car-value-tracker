@@ -113,7 +113,7 @@ def main():
                 vals = scrape(page, car["cars_url"], lo, hi)
                 if len(vals) >= 3:
                     asking = round(statistics.median(vals))
-                    adopted = round(asking * car.get("factor", 0.9))
+                    adopted = round(statistics.median(vals) * car.get("factor", 0.9))
                     car["asking"] = asking
                     if not car.get("recent"):   # recent sales outrank asking x factor
                         car["hist"][-1] = adopted

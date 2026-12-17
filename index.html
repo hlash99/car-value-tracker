@@ -544,10 +544,10 @@ function apprAdj(name,w){
   // The scraper's 80% interval (ratio_lo/hi) and same-mileage change (adj_ratio)
   // are nominal to/from ratios; put them through the same maintenance and
   // inflation steps as the headline so they stay comparable under any toggle.
-  const viaRatio=r0=>{ if(r0==null) return null;
-    const r=(r0*w.from-maintPerYear(name)*span)/w.from/defl;
+  const viaRatio=(r0,start)=>{ if(r0==null) return null;
+    const from=start||w.from, r=(r0*from-maintPerYear(name)*span)/from/defl;
     return {total_pct:(r-1)*100, cagr_pct:(Math.pow(Math.max(r,1e-6),1/span)-1)*100}; };
-  return {ci_lo:viaRatio(w.ratio_lo), ci_hi:viaRatio(w.ratio_hi), adj:viaRatio(w.adj_ratio), adj_miles:w.adj_miles,
+  return {ci_lo:viaRatio(w.ratio_lo), ci_hi:viaRatio(w.ratio_hi), adj:viaRatio(w.adj_ratio,w.adj_from), adj_miles:w.adj_miles,
           total_pct:(ratio-1)*100, cagr_pct:(Math.pow(Math.max(ratio,1e-6),1/span)-1)*100,
           from_year:w.from_year,to_year:w.to_year,span_years:span,
           from_label:w.from_label,to_label:w.to_label,n_from:w.n_from,n_to:w.n_to,

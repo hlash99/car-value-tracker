@@ -211,7 +211,7 @@ def backtest(sales_by_car, start_ts, min_prior=8):
     """Walk forward: predict every sale on/after start_ts from the sales before
     it. Scores the old rule, this estimator given the sold car's mileage, and
     this estimator blind (at the reference mileage - the headline's own job).
-    Returns typical (median) and mean absolute % miss for each, plus how often
+    Returns typical (median) and mean miss for each, as % of the actual price, plus how often
     the 80% single-sale band actually held the price."""
     e_old, e_new, e_blind, cover, n = [], [], [], 0, 0
     for sold in sales_by_car.values():
@@ -226,13 +226,13 @@ def backtest(sales_by_car, start_ts, min_prior=8):
             if not (old and est and blind):
                 continue
             n += 1
-            e_old.append(abs(math.log(old / s["price"])))
-            e_new.append(abs(math.log(est["value"] / s["price"])))
-            e_blind.append(abs(math.log(blind["value"] / s["price"])))
+            e_old.append(abs(old / s["price"] - 1))
+            e_new.append(abs(est["value"] / s["price"] - 1))
+            e_blind.append(abs(blind["value"] / s["price"] - 1))
             cover += est["sale_lo"] <= s["price"] <= est["sale_hi"]
     if not n:
         return None
-    pc = lambda v, f: round(100 * (math.exp(f(v)) - 1), 1)
+    pc = lambda v, f: round(100 * f(v), 1)
     return {"n": n,
             "old_median_pct": pc(e_old, statistics.median), "old_mean_pct": pc(e_old, statistics.mean),
             "new_median_pct": pc(e_new, statistics.median), "new_mean_pct": pc(e_new, statistics.mean),

@@ -1138,7 +1138,7 @@ def scale_windows(wins, adj):
     out = {}
     for k, w in wins.items():
         w = dict(w)
-        for f in ("from", "to"):
+        for f in ("from", "to", "adj_from"):
             if w.get(f) is not None:
                 w[f] = round(w[f] * adj, 1)
         out[k] = w
@@ -1236,6 +1236,7 @@ def _honesty(w, base, top, span, extra):
             w["adj_ratio"] = round(bb / aa, 4)
             w["cagr_adj_pct"] = round(((bb / aa) ** (1 / span) - 1) * 100, 1)
             w["adj_miles"] = ref
+            w["adj_from"] = round(aa / 1000.0, 1)     # what adj_ratio starts from, for the page's upkeep maths
     return w
 
 
@@ -1276,7 +1277,7 @@ def windows(sold, wins=(5, 10), extra=None):
             b = statistics.median(s["price"] for s in top1)
             t0 = statistics.mean(_frac_year(s) for s in base1)
             t1 = statistics.mean(_frac_year(s) for s in top1)
-            span = round(t1 - t0, 2)
+            span = t1 - t0
             if span > 0.3:
                 out["w1"] = _honesty({
                     "from_year": int(t0), "to_year": int(t1),
@@ -1284,7 +1285,7 @@ def windows(sold, wins=(5, 10), extra=None):
                     "from": round(a / 1000.0, 1), "to": round(b / 1000.0, 1),
                     "n_from": len(base1), "n_to": len(top1),
                     "total_pct": round((b / a - 1) * 100, 1),
-                    "cagr_pct": cagr(a, b, span), "span_years": span,
+                    "cagr_pct": cagr(a, b, span), "span_years": round(span, 2),
                     "cpi_from": round(_cpi_at(t0), 1), "cpi_to": round(_cpi_at(t1), 1),
                     "t_from": round(t0, 3), "t_to": round(t1, 3), "pooled": True,
                 }, base1, top1, span, extra)
@@ -1307,7 +1308,7 @@ def windows(sold, wins=(5, 10), extra=None):
         y0, p = base
         from_med = statistics.median(s["price"] for s in p)
         t0 = statistics.mean(_frac_year(s) for s in p)
-        span = round(t1 - t0, 1)
+        span = t1 - t0                  # rounded only when published, not before annualising
         # A look-back needs most of its length in actual sales. Without this a
         # car whose BaT history starts in 2020 fell back to the same earliest
         # pool for every look-back, so its "10-yr" CAGR was its 5-yr one
@@ -1322,7 +1323,7 @@ def windows(sold, wins=(5, 10), extra=None):
             "n_from": len(p), "n_to": len(top),
             "total_pct": round((to_med / from_med - 1) * 100, 1),
             "cagr_pct": cagr(from_med, to_med, span),
-            "span_years": span,
+            "span_years": round(span, 2),
             "cpi_from": round(_cpi_at(t0), 1), "cpi_to": round(_cpi_at(t1), 1),
             # Average sale dates of each pool - the page measures AAPL / S&P
             # over exactly these dates so the comparison is like for like.
