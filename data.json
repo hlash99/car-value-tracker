@@ -84,7 +84,7 @@
     "bull": 0.07,
     "bear": 0.0
    },
-   "asking": 271,
+   "asking": 280,
    "sold": 234,
    "factor": 0.912,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-458_italia&maximum_distance=all&zip=94027",
@@ -98,7 +98,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-12-14 (n=4)",
+   "asking_src": "local Cars.com scrape 2026-12-17 (n=8)",
    "recent": {
     "value": 255.4,
     "n": 24,
@@ -229,7 +229,7 @@
     "bull": 0.05,
     "bear": -0.02
    },
-   "asking": 489,
+   "asking": 538,
    "sold": 440,
    "factor": 0.925,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-812_superfast&maximum_distance=all&zip=94027",
@@ -302,7 +302,7 @@
     "bull": 0.05,
     "bear": -0.01
    },
-   "asking": 802,
+   "asking": 799,
    "sold": 767,
    "factor": 0.8,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-812_gts&maximum_distance=all&zip=94027",
@@ -316,7 +316,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-12-11 (n=63)",
+   "asking_src": "local Cars.com scrape 2026-12-17 (n=63)",
    "recent": {
     "value": 784.2,
     "n": 26,
@@ -11691,7 +11691,7 @@
     "median_rule": 257.5
    },
    "asking": 300,
-   "asking_src": "local Cars.com scrape 2026-12-11 (n=7)",
+   "asking_src": "local Cars.com scrape 2026-12-17 (n=7)",
    "production": {
     "last_my": 2015,
     "world": {
@@ -12853,7 +12853,7 @@
    ]
   }
  },
- "local_feed": "2026-12-14 17:24 \u00b7 Ferrari 458 Italia: n=4 asking\u2248$271k, value\u2248$255k (2026-12-14); Ferrari 458 Spider: n=7 asking\u2248$300k, value\u2248$298k (2026-12-11); Ferrari 812 Superfast: n=65 asking\u2248$538k, value\u2248$497k (2026-12-14); Ferrari 812 GTS: n=63 asking\u2248$816k, value\u2248$785k (2026-12-11)",
+ "local_feed": "2026-12-17 14:19 \u00b7 Ferrari 458 Italia: n=8 asking\u2248$280k, value\u2248$255k (2026-12-17); Ferrari 458 Spider: n=7 asking\u2248$300k, value\u2248$299k (2026-12-17); Ferrari 812 Superfast: n=65 asking\u2248$538k, value\u2248$497k (2026-12-14); Ferrari 812 GTS: n=63 asking\u2248$799k, value\u2248$784k (2026-12-17)",
  "valuation": {
   "method": "mileage-standardised, time-weighted median of BaT sold comps",
   "adopted": true,
