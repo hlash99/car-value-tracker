@@ -229,7 +229,7 @@
     "bull": 0.05,
     "bear": -0.02
    },
-   "asking": 489,
+   "asking": 540,
    "sold": 440,
    "factor": 0.925,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-812_superfast&maximum_distance=all&zip=94027",
@@ -243,7 +243,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-12-14 (n=65)",
+   "asking_src": "local Cars.com scrape 2026-12-22 (n=65)",
    "recent": {
     "value": 497.3,
     "n": 12,
@@ -302,7 +302,7 @@
     "bull": 0.05,
     "bear": -0.01
    },
-   "asking": 799,
+   "asking": 795,
    "sold": 767,
    "factor": 0.8,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-812_gts&maximum_distance=all&zip=94027",
@@ -316,7 +316,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-12-17 (n=63)",
+   "asking_src": "local Cars.com scrape 2026-12-22 (n=47)",
    "recent": {
     "value": 784.2,
     "n": 26,
@@ -11690,8 +11690,8 @@
     "hi": 343.2,
     "median_rule": 257.5
    },
-   "asking": 300,
-   "asking_src": "local Cars.com scrape 2026-12-20 (n=1)",
+   "asking": 293,
+   "asking_src": "local Cars.com scrape 2026-12-22 (n=6)",
    "production": {
     "last_my": 2015,
     "world": {
@@ -12862,7 +12862,7 @@
    ]
   }
  },
- "local_feed": "2026-12-20 10:20 \u00b7 Ferrari 458 Italia: n=4 asking\u2248$275k, value\u2248$256k (2026-12-20); Ferrari 458 Spider: n=1 asking\u2248$300k, value\u2248$299k (2026-12-20); Ferrari 812 Superfast: local scrape is 6d old \u2014 kept $497.3k; Ferrari 812 GTS: n=63 asking\u2248$799k, value\u2248$784k (2026-12-17)",
+ "local_feed": "2026-12-22 07:29 \u00b7 Ferrari 458 Italia: local scrape is 5d old \u2014 kept $249.3k; Ferrari 458 Spider: n=6 asking\u2248$293k, value\u2248$299k (2026-12-22); Ferrari 812 Superfast: n=65 asking\u2248$540k, value\u2248$497k (2026-12-22); Ferrari 812 GTS: n=47 asking\u2248$795k, value\u2248$784k (2026-12-22)",
  "valuation": {
   "method": "mileage-standardised, time-weighted median of BaT sold comps",
   "adopted": true,
