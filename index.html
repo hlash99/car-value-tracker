@@ -279,6 +279,7 @@
     .cvdots i::after{display:none}
   }
 </style>
+<link rel="stylesheet" href="sound/sound.css?v=1">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -405,6 +406,7 @@
 
   <footer>
     Auto-refreshed via GitHub Actions twice daily · <span id="status2"></span> · source: <a href="https://github.com/hlash99/car-value-tracker">github.com/hlash99/car-value-tracker</a> ·
+    engine sounds: a port of <a href="https://github.com/Meenic/firing-order">Firing Order</a> by Meenic (MIT) ·
     <a href="#" onclick="resetLayout();return false">⤺ reset layout</a> ·
     <a href="#" onclick="setupSync();return false" title="Sync layout across your devices">⇅ device sync<span id="syncTick"></span></a>
   </footer>
@@ -1071,7 +1073,7 @@ function renderTable(){
     const nm = c.bat_url
       ? '<a href="'+c.bat_url+'" target="_blank" rel="noopener">'+r.name+'</a>'
       : r.name;
-    h+="<tr>";
+    h+='<tr data-car="'+escH(r.name)+'">';
     cols.forEach(col=>{
       if(col.key==="name")
         h+='<td><span class="carcell"><span class="dot" style="background:'+c.color+'"></span>'
@@ -1591,5 +1593,6 @@ function renderRef(){
 })();
 </script>
 <script src="/touchdrag.js"></script>
+<script type="module" src="sound/engine-sound.js?v=1"></script>
 </body>
 </html>
