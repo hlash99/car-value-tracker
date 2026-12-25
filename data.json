@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T20:15Z",
- "refresh_status": "auto-refresh 2026-12-24 20:04Z \u00b7 no source updates \u00b7 Ferrari 458 Italia: only 0 prices found \u2014 kept last-good $249.3k; Ferrari F12 Berlinetta: only 0 prices found \u2014 kept last-good $423.9k; Ferrari 812 Superfast: only 0 prices found \u2014 kept last-good $497.3k; Ferrari 812 GTS: only 0 prices found \u2014 kept last-good $784.2k; Chevrolet Corvette C8 Z06 (no Z07/wing): only 0 asking prices at 30k+ mi \u2014 kept last-good asking",
+ "updated": "2026-12-25T09:22Z",
+ "refresh_status": "auto-refresh 2026-12-25 09:10Z \u00b7 updated Ferrari 458 Italia: only 0 prices found \u2014 kept last-good $252.9k; Ferrari F12 Berlinetta: only 0 prices found \u2014 kept last-good $423.9k; Ferrari 812 Superfast: only 0 prices found \u2014 kept last-good $497.3k; Ferrari 812 GTS: only 0 prices found \u2014 kept last-good $784.2k; Chevrolet Corvette C8 Z06 (no Z07/wing): n=5 asking\u2248$100.0k (asking only)",
  "inflation_factor": 1.308,
  "cpi_note": "U.S. CPI-U, June each year",
  "years": [
@@ -107,16 +107,16 @@
     "min_miles": 30000,
     "method": "est",
     "miles": 40000,
-    "lo": 228.3,
-    "hi": 280.2,
+    "lo": 228.2,
+    "hi": 280.4,
     "median_rule": 234.1
    },
    "est": {
     "value": 252.9,
-    "lo": 228.3,
-    "hi": 280.2,
-    "sale_lo": 209.9,
-    "sale_hi": 304.8,
+    "lo": 228.2,
+    "hi": 280.4,
+    "sale_lo": 209.8,
+    "sale_hi": 304.9,
     "miles": 40000,
     "gamma": -0.27,
     "n": 25,
@@ -179,16 +179,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 11000,
-    "lo": 377.4,
-    "hi": 476.2,
+    "lo": 377.2,
+    "hi": 476.4,
     "median_rule": 428.0
    },
    "est": {
     "value": 423.9,
-    "lo": 377.4,
-    "hi": 476.2,
+    "lo": 377.2,
+    "hi": 476.4,
     "sale_lo": 334.8,
-    "sale_hi": 536.7,
+    "sale_hi": 536.8,
     "miles": 11000,
     "gamma": -0.419,
     "n": 15,
@@ -252,16 +252,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 4300,
-    "lo": 434.3,
-    "hi": 569.4,
+    "lo": 434.1,
+    "hi": 569.6,
     "median_rule": 440.0
    },
    "est": {
     "value": 497.3,
-    "lo": 434.3,
-    "hi": 569.4,
-    "sale_lo": 391.1,
-    "sale_hi": 632.3,
+    "lo": 434.1,
+    "hi": 569.6,
+    "sale_lo": 391.0,
+    "sale_hi": 632.5,
     "miles": 4300,
     "gamma": -0.209,
     "n": 12,
@@ -325,16 +325,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 1500,
-    "lo": 698.8,
-    "hi": 880.1,
+    "lo": 698.4,
+    "hi": 880.6,
     "median_rule": 767.0
    },
    "est": {
     "value": 784.2,
-    "lo": 698.8,
-    "hi": 880.1,
-    "sale_lo": 642.9,
-    "sale_hi": 956.6,
+    "lo": 698.4,
+    "hi": 880.6,
+    "sale_lo": 642.7,
+    "sale_hi": 956.9,
     "miles": 1500,
     "gamma": -0.251,
     "n": 26,
@@ -1022,15 +1022,15 @@
     "value": 139.0,
     "lo": 123.1,
     "hi": 156.9,
-    "sale_lo": 119.0,
-    "sale_hi": 162.3,
+    "sale_lo": 118.9,
+    "sale_hi": 162.4,
     "miles": 28000,
     "gamma": -0.25,
     "n": 16,
     "from": "2025-12-26",
     "to": "2026-12-08",
     "n_eff": 12.6,
-    "newest_days": 15,
+    "newest_days": 16,
     "half_life": 90,
     "spread_pct": 6.9,
     "odo_lo": 8000,
@@ -1048,15 +1048,15 @@
     100.0,
     100.0,
     101.9,
-    123.8
+    124.0
    ],
    "proj": [
-    123.8,
-    131.4,
-    139.4,
-    147.9,
-    156.9,
-    166.5
+    124.0,
+    131.6,
+    139.6,
+    148.1,
+    157.1,
+    166.7
    ],
    "maint": 3,
    "cagr": {
@@ -1090,10 +1090,10 @@
      "ci_lo_pct": 3.8,
      "ci_hi_pct": 8.5,
      "ci_level": 80,
-     "adj_ratio": 1.3664,
+     "adj_ratio": 1.3669,
      "cagr_adj_pct": 6.4,
      "adj_miles": 43000,
-     "adj_from": 96.2
+     "adj_from": 96.3
     },
     "w10": {
      "from_year": 2016,
@@ -1117,8 +1117,8 @@
      "ci_lo_pct": 7.1,
      "ci_hi_pct": 12.5,
      "ci_level": 80,
-     "adj_ratio": 2.1608,
-     "cagr_adj_pct": 9.3,
+     "adj_ratio": 2.1639,
+     "cagr_adj_pct": 9.4,
      "adj_miles": 43000,
      "adj_from": 60.8
     }
@@ -1128,7 +1128,7 @@
     "min_miles": 30000,
     "max_miles": 50000,
     "n_comps": 22,
-    "latest": 146.6,
+    "latest": 146.7,
     "appr": {
      "w5": {
       "from_year": 2020,
@@ -1565,10 +1565,10 @@
      "ci_lo_pct": 17.4,
      "ci_hi_pct": 55.8,
      "ci_level": 80,
-     "adj_ratio": 1.3488,
-     "cagr_adj_pct": 34.4,
+     "adj_ratio": 1.3448,
+     "cagr_adj_pct": 34.0,
      "adj_miles": 43000,
-     "adj_from": 110.5
+     "adj_from": 110.7
     },
     "w2": {
      "from_year": 2023,
@@ -1592,10 +1592,10 @@
      "ci_lo_pct": 10.8,
      "ci_hi_pct": 25.9,
      "ci_level": 80,
-     "adj_ratio": 1.3228,
-     "cagr_adj_pct": 16.2,
+     "adj_ratio": 1.3266,
+     "cagr_adj_pct": 16.4,
      "adj_miles": 43000,
-     "adj_from": 99.4
+     "adj_from": 99.2
     },
     "w3": {
      "from_year": 2022,
@@ -1619,10 +1619,10 @@
      "ci_lo_pct": 2.7,
      "ci_hi_pct": 9.9,
      "ci_level": 80,
-     "adj_ratio": 1.1983,
+     "adj_ratio": 1.2014,
      "cagr_adj_pct": 5.5,
      "adj_miles": 43000,
-     "adj_from": 109.7
+     "adj_from": 109.5
     },
     "w4": {
      "from_year": 2021,
@@ -1646,7 +1646,7 @@
      "ci_lo_pct": 3.7,
      "ci_hi_pct": 9.3,
      "ci_level": 80,
-     "adj_ratio": 1.1801,
+     "adj_ratio": 1.1817,
      "cagr_adj_pct": 4.2,
      "adj_miles": 43000,
      "adj_from": 111.4
@@ -1673,10 +1673,10 @@
      "ci_lo_pct": 3.8,
      "ci_hi_pct": 8.5,
      "ci_level": 80,
-     "adj_ratio": 1.3664,
+     "adj_ratio": 1.3669,
      "cagr_adj_pct": 6.4,
      "adj_miles": 43000,
-     "adj_from": 96.2
+     "adj_from": 96.3
     },
     "w6": {
      "from_year": 2019,
@@ -1700,7 +1700,7 @@
      "ci_lo_pct": 4.7,
      "ci_hi_pct": 9.3,
      "ci_level": 80,
-     "adj_ratio": 1.5441,
+     "adj_ratio": 1.5462,
      "cagr_adj_pct": 7.9,
      "adj_miles": 43000,
      "adj_from": 85.1
@@ -1727,7 +1727,7 @@
      "ci_lo_pct": 10.0,
      "ci_hi_pct": 14.6,
      "ci_level": 80,
-     "adj_ratio": 2.0374,
+     "adj_ratio": 2.0406,
      "cagr_adj_pct": 10.4,
      "adj_miles": 43000,
      "adj_from": 64.5
@@ -1754,10 +1754,10 @@
      "ci_lo_pct": 8.7,
      "ci_hi_pct": 13.0,
      "ci_level": 80,
-     "adj_ratio": 2.08,
+     "adj_ratio": 2.0845,
      "cagr_adj_pct": 9.8,
      "adj_miles": 43000,
-     "adj_from": 63.2
+     "adj_from": 63.1
     },
     "w9": {
      "from_year": 2016,
@@ -1781,8 +1781,8 @@
      "ci_lo_pct": 7.1,
      "ci_hi_pct": 12.5,
      "ci_level": 80,
-     "adj_ratio": 2.1608,
-     "cagr_adj_pct": 9.3,
+     "adj_ratio": 2.1639,
+     "cagr_adj_pct": 9.4,
      "adj_miles": 43000,
      "adj_from": 60.8
     },
@@ -1808,39 +1808,39 @@
      "ci_lo_pct": 7.1,
      "ci_hi_pct": 12.5,
      "ci_level": 80,
-     "adj_ratio": 2.1608,
-     "cagr_adj_pct": 9.3,
+     "adj_ratio": 2.1639,
+     "cagr_adj_pct": 9.4,
      "adj_miles": 43000,
      "adj_from": 60.8
     }
    },
    "recent": {
-    "value": 123.8,
-    "n": 18,
-    "from": "2025-12-24",
+    "value": 124.0,
+    "n": 17,
+    "from": "2026-02-10",
     "to": "2026-12-21",
     "min_miles": 40000,
     "method": "est",
     "miles": 65800,
     "lo": 107.9,
-    "hi": 142.0,
+    "hi": 142.6,
     "median_rule": 130.0
    },
    "est": {
-    "value": 123.8,
+    "value": 124.0,
     "lo": 107.9,
-    "hi": 142.0,
-    "sale_lo": 96.4,
-    "sale_hi": 159.0,
+    "hi": 142.6,
+    "sale_lo": 95.6,
+    "sale_hi": 160.9,
     "miles": 65800,
-    "gamma": -0.373,
-    "n": 18,
-    "from": "2025-12-24",
+    "gamma": -0.37,
+    "n": 17,
+    "from": "2026-02-10",
     "to": "2026-12-21",
     "n_eff": 13.2,
     "newest_days": 3,
     "half_life": 90,
-    "spread_pct": 16.5,
+    "spread_pct": 17.4,
     "odo_lo": 11000,
     "odo_hi": 116000,
     "median_rule": 130.0
@@ -2623,16 +2623,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 21000,
-    "lo": 204.1,
-    "hi": 268.5,
+    "lo": 204.0,
+    "hi": 268.6,
     "median_rule": 232.0
    },
    "est": {
     "value": 234.1,
-    "lo": 204.1,
-    "hi": 268.5,
-    "sale_lo": 190.8,
-    "sale_hi": 287.2,
+    "lo": 204.0,
+    "hi": 268.6,
+    "sale_lo": 190.7,
+    "sale_hi": 287.4,
     "miles": 21000,
     "gamma": -0.304,
     "n": 29,
@@ -3282,15 +3282,15 @@
     "min_miles": null,
     "method": "est",
     "miles": 19000,
-    "lo": 140.1,
-    "hi": 181.7,
+    "lo": 140.0,
+    "hi": 181.8,
     "median_rule": 166.0
    },
    "est": {
     "value": 159.6,
-    "lo": 140.1,
-    "hi": 181.7,
-    "sale_lo": 130.6,
+    "lo": 140.0,
+    "hi": 181.8,
+    "sale_lo": 130.5,
     "sale_hi": 195.0,
     "miles": 19000,
     "gamma": -0.278,
@@ -4113,7 +4113,7 @@
     "lo": 39.6,
     "hi": 55.0,
     "sale_lo": 28.2,
-    "sale_hi": 77.3,
+    "sale_hi": 77.4,
     "miles": 50000,
     "gamma": -0.085,
     "n": 29,
@@ -4365,16 +4365,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 700,
-    "lo": 935.2,
-    "hi": 1357.7,
+    "lo": 934.8,
+    "hi": 1358.3,
     "median_rule": 1125.0
    },
    "est": {
     "value": 1126.8,
-    "lo": 935.2,
-    "hi": 1357.7,
-    "sale_lo": 856.4,
-    "sale_hi": 1482.7,
+    "lo": 934.8,
+    "hi": 1358.3,
+    "sale_lo": 856.1,
+    "sale_hi": 1483.2,
     "miles": 700,
     "gamma": -0.243,
     "n": 9,
@@ -5181,15 +5181,15 @@
     "method": "est",
     "miles": 30700,
     "lo": 108.3,
-    "hi": 144.4,
+    "hi": 144.5,
     "median_rule": 120.0
    },
    "est": {
     "value": 125.1,
     "lo": 108.3,
-    "hi": 144.4,
+    "hi": 144.5,
     "sale_lo": 89.6,
-    "sale_hi": 174.6,
+    "sale_hi": 174.7,
     "miles": 30700,
     "gamma": -0.296,
     "n": 50,
@@ -5214,15 +5214,15 @@
     498.5,
     450.0,
     419.2,
-    446.6
+    446.3
    ],
    "proj": [
-    446.6,
-    460.4,
-    474.7,
-    489.4,
-    504.6,
-    520.2
+    446.3,
+    460.1,
+    474.4,
+    489.1,
+    504.3,
+    519.9
    ],
    "maint": 7,
    "cagr": {
@@ -5256,7 +5256,7 @@
      "ci_lo_pct": 0.8,
      "ci_hi_pct": 5.5,
      "ci_level": 80,
-     "adj_ratio": 1.1507,
+     "adj_ratio": 1.1494,
      "cagr_adj_pct": 2.7,
      "adj_miles": 36500,
      "adj_from": 360.6
@@ -5283,10 +5283,10 @@
      "ci_lo_pct": -0.2,
      "ci_hi_pct": 4.2,
      "ci_level": 80,
-     "adj_ratio": 1.128,
+     "adj_ratio": 1.1266,
      "cagr_adj_pct": 1.8,
      "adj_miles": 36500,
-     "adj_from": 367.8
+     "adj_from": 367.9
     }
    },
    "bat_url": "https://bringatrailer.com/ferrari/dino/",
@@ -5381,8 +5381,8 @@
      "ci_lo_pct": -9.6,
      "ci_hi_pct": 15.9,
      "ci_level": 80,
-     "adj_ratio": 0.9929,
-     "cagr_adj_pct": -0.6,
+     "adj_ratio": 0.9917,
+     "cagr_adj_pct": -0.7,
      "adj_miles": 36500,
      "adj_from": 417.5
     },
@@ -5408,10 +5408,10 @@
      "ci_lo_pct": -7.5,
      "ci_hi_pct": 1.7,
      "ci_level": 80,
-     "adj_ratio": 0.8808,
-     "cagr_adj_pct": -5.9,
+     "adj_ratio": 0.8785,
+     "cagr_adj_pct": -6.0,
      "adj_miles": 36500,
-     "adj_from": 471.0
+     "adj_from": 471.8
     },
     "w3": {
      "from_year": 2022,
@@ -5435,10 +5435,10 @@
      "ci_lo_pct": -8.3,
      "ci_hi_pct": -2.3,
      "ci_level": 80,
-     "adj_ratio": 0.7893,
-     "cagr_adj_pct": -7.4,
+     "adj_ratio": 0.7874,
+     "cagr_adj_pct": -7.5,
      "adj_miles": 36500,
-     "adj_from": 525.6
+     "adj_from": 526.4
     },
     "w4": {
      "from_year": 2021,
@@ -5462,10 +5462,10 @@
      "ci_lo_pct": -6.8,
      "ci_hi_pct": -1.6,
      "ci_level": 80,
-     "adj_ratio": 0.8318,
-     "cagr_adj_pct": -4.6,
+     "adj_ratio": 0.8311,
+     "cagr_adj_pct": -4.7,
      "adj_miles": 36500,
-     "adj_from": 498.8
+     "adj_from": 498.7
     },
     "w5": {
      "from_year": 2020,
@@ -5489,7 +5489,7 @@
      "ci_lo_pct": 0.8,
      "ci_hi_pct": 5.5,
      "ci_level": 80,
-     "adj_ratio": 1.1507,
+     "adj_ratio": 1.1494,
      "cagr_adj_pct": 2.7,
      "adj_miles": 36500,
      "adj_from": 360.6
@@ -5516,10 +5516,10 @@
      "ci_lo_pct": 0.6,
      "ci_hi_pct": 4.6,
      "ci_level": 80,
-     "adj_ratio": 1.1417,
+     "adj_ratio": 1.1392,
      "cagr_adj_pct": 2.2,
      "adj_miles": 36500,
-     "adj_from": 363.4
+     "adj_from": 363.8
     },
     "w7": {
      "from_year": 2018,
@@ -5543,10 +5543,10 @@
      "ci_lo_pct": -0.2,
      "ci_hi_pct": 4.2,
      "ci_level": 80,
-     "adj_ratio": 1.128,
+     "adj_ratio": 1.1266,
      "cagr_adj_pct": 1.8,
      "adj_miles": 36500,
-     "adj_from": 367.8
+     "adj_from": 367.9
     },
     "w8": {
      "from_year": 2018,
@@ -5570,10 +5570,10 @@
      "ci_lo_pct": -0.2,
      "ci_hi_pct": 4.2,
      "ci_level": 80,
-     "adj_ratio": 1.128,
+     "adj_ratio": 1.1266,
      "cagr_adj_pct": 1.8,
      "adj_miles": 36500,
-     "adj_from": 367.8
+     "adj_from": 367.9
     },
     "w9": {
      "from_year": 2018,
@@ -5597,10 +5597,10 @@
      "ci_lo_pct": -0.2,
      "ci_hi_pct": 4.2,
      "ci_level": 80,
-     "adj_ratio": 1.128,
+     "adj_ratio": 1.1266,
      "cagr_adj_pct": 1.8,
      "adj_miles": 36500,
-     "adj_from": 367.8
+     "adj_from": 367.9
     },
     "w10": {
      "from_year": 2018,
@@ -5624,17 +5624,17 @@
      "ci_lo_pct": -0.2,
      "ci_hi_pct": 4.2,
      "ci_level": 80,
-     "adj_ratio": 1.128,
+     "adj_ratio": 1.1266,
      "cagr_adj_pct": 1.8,
      "adj_miles": 36500,
-     "adj_from": 367.8
+     "adj_from": 367.9
     }
    },
    "driven": {
     "min_miles": 30000,
     "max_miles": 50000,
     "n_comps": 25,
-    "latest": 444.0,
+    "latest": 443.6,
     "appr": {
      "w5": {
       "from_year": 2020,
@@ -5967,32 +5967,32 @@
     "est_miles": 40000
    },
    "recent": {
-    "value": 446.6,
+    "value": 446.3,
     "n": 8,
     "from": "2026-03-04",
     "to": "2026-11-20",
     "min_miles": null,
     "method": "est",
     "miles": 36500,
-    "lo": 334.4,
-    "hi": 596.4,
+    "lo": 339.7,
+    "hi": 586.3,
     "median_rule": 455.0
    },
    "est": {
-    "value": 446.6,
-    "lo": 334.4,
-    "hi": 596.4,
-    "sale_lo": 240.7,
-    "sale_hi": 828.6,
+    "value": 446.3,
+    "lo": 339.7,
+    "hi": 586.3,
+    "sale_lo": 251.1,
+    "sale_hi": 793.2,
     "miles": 36500,
-    "gamma": -0.071,
+    "gamma": -0.073,
     "n": 8,
     "from": "2026-03-04",
     "to": "2026-11-20",
     "n_eff": 6.3,
     "newest_days": 34,
     "half_life": 90,
-    "spread_pct": 49.2,
+    "spread_pct": 44.9,
     "odo_lo": 10000,
     "odo_hi": 76000,
     "median_rule": 455.0
@@ -6008,25 +6008,25 @@
     81.5,
     85.2,
     85.0,
-    89.9
+    91.6
    ],
    "proj": [
-    89.9,
-    89.3,
-    88.6,
-    88.0,
-    87.4,
-    86.8
+    91.6,
+    91.1,
+    90.5,
+    90.0,
+    89.4,
+    88.9
    ],
    "maint": 3,
    "cagr": {
-    "base": -0.007,
-    "bull": 0.023,
-    "bear": -0.037
+    "base": -0.006,
+    "bull": 0.024,
+    "bear": -0.036
    },
    "sold": 86,
    "src": "bat",
-   "n_comps": 19,
+   "n_comps": 20,
    "appr": {
     "w5": {
      "from_year": 2021,
@@ -6036,24 +6036,24 @@
      "from": 88.5,
      "to": 86.5,
      "n_from": 3,
-     "n_to": 10,
+     "n_to": 11,
      "total_pct": -2.3,
-     "cagr_pct": -0.7,
-     "span_years": 3.43,
+     "cagr_pct": -0.6,
+     "span_years": 3.52,
      "cpi_from": 296.9,
-     "cpi_to": 330.4,
+     "cpi_to": 331.6,
      "t_from": 2022.57,
-     "t_to": 2025.997,
+     "t_to": 2026.086,
      "pooled": true,
-     "ratio_lo": 0.9265,
-     "ratio_hi": 1.0311,
+     "ratio_lo": 0.9243,
+     "ratio_hi": 1.0336,
      "ci_lo_pct": -2.2,
      "ci_hi_pct": 0.9,
      "ci_level": 80,
-     "adj_ratio": 1.0354,
-     "cagr_adj_pct": 1.0,
-     "adj_miles": 4800,
-     "adj_from": 88.5
+     "adj_ratio": 1.0406,
+     "cagr_adj_pct": 1.1,
+     "adj_miles": 4900,
+     "adj_from": 88.4
     }
    },
    "annual": [
@@ -6088,8 +6088,8 @@
     {
      "year": 2026,
      "median": 86.5,
-     "n": 5,
-     "lo": 86.5,
+     "n": 6,
+     "lo": 80.0,
      "hi": 89.5
     }
    ],
@@ -6110,27 +6110,27 @@
      "to_year": 2026,
      "from_label": "prior 12 mo",
      "to_label": "last 12 mo",
-     "from": 89.5,
+     "from": 85.0,
      "to": 86.5,
-     "n_from": 4,
+     "n_from": 5,
      "n_to": 6,
-     "total_pct": -3.4,
-     "cagr_pct": -3.5,
-     "span_years": 0.95,
-     "cpi_from": 322.9,
-     "cpi_to": 335.5,
-     "t_from": 2025.428,
-     "t_to": 2026.375,
+     "total_pct": 1.8,
+     "cagr_pct": 1.7,
+     "span_years": 1.02,
+     "cpi_from": 324.0,
+     "cpi_to": 337.2,
+     "t_from": 2025.528,
+     "t_to": 2026.55,
      "pooled": true,
-     "ratio_lo": 0.9171,
-     "ratio_hi": 1.0185,
-     "ci_lo_pct": -8.7,
-     "ci_hi_pct": 2.0,
+     "ratio_lo": 0.9661,
+     "ratio_hi": 1.0719,
+     "ci_lo_pct": -3.3,
+     "ci_hi_pct": 7.0,
      "ci_level": 80,
-     "adj_ratio": 1.0289,
-     "cagr_adj_pct": 3.1,
-     "adj_miles": 4800,
-     "adj_from": 89.2
+     "adj_ratio": 1.0776,
+     "cagr_adj_pct": 7.6,
+     "adj_miles": 4900,
+     "adj_from": 86.3
     },
     "w2": {
      "from_year": 2023,
@@ -6140,24 +6140,24 @@
      "from": 81.8,
      "to": 86.5,
      "n_from": 6,
-     "n_to": 10,
+     "n_to": 11,
      "total_pct": 5.8,
-     "cagr_pct": 2.9,
-     "span_years": 1.98,
+     "cagr_pct": 2.8,
+     "span_years": 2.07,
      "cpi_from": 309.8,
-     "cpi_to": 330.4,
+     "cpi_to": 331.6,
      "t_from": 2024.02,
-     "t_to": 2025.997,
+     "t_to": 2026.086,
      "pooled": true,
-     "ratio_lo": 1.0147,
-     "ratio_hi": 1.1034,
-     "ci_lo_pct": 0.7,
-     "ci_hi_pct": 5.1,
+     "ratio_lo": 1.013,
+     "ratio_hi": 1.1052,
+     "ci_lo_pct": 0.6,
+     "ci_hi_pct": 5.0,
      "ci_level": 80,
-     "adj_ratio": 1.0988,
+     "adj_ratio": 1.1043,
      "cagr_adj_pct": 4.9,
-     "adj_miles": 4800,
-     "adj_from": 83.4
+     "adj_miles": 4900,
+     "adj_from": 83.3
     },
     "w3": {
      "from_year": 2022,
@@ -6167,24 +6167,24 @@
      "from": 84.6,
      "to": 86.5,
      "n_from": 6,
-     "n_to": 10,
+     "n_to": 11,
      "total_pct": 2.2,
      "cagr_pct": 0.7,
-     "span_years": 2.95,
+     "span_years": 3.04,
      "cpi_from": 301.1,
-     "cpi_to": 330.4,
+     "cpi_to": 331.6,
      "t_from": 2023.046,
-     "t_to": 2025.997,
+     "t_to": 2026.086,
      "pooled": true,
-     "ratio_lo": 0.98,
-     "ratio_hi": 1.0658,
+     "ratio_lo": 0.9785,
+     "ratio_hi": 1.0675,
      "ci_lo_pct": -0.7,
      "ci_hi_pct": 2.2,
      "ci_level": 80,
-     "adj_ratio": 1.0524,
-     "cagr_adj_pct": 1.7,
-     "adj_miles": 4800,
-     "adj_from": 87.1
+     "adj_ratio": 1.0575,
+     "cagr_adj_pct": 1.9,
+     "adj_miles": 4900,
+     "adj_from": 86.9
     },
     "w4": {
      "from_year": 2021,
@@ -6194,24 +6194,24 @@
      "from": 88.5,
      "to": 86.5,
      "n_from": 3,
-     "n_to": 10,
+     "n_to": 11,
      "total_pct": -2.3,
-     "cagr_pct": -0.7,
-     "span_years": 3.43,
+     "cagr_pct": -0.6,
+     "span_years": 3.52,
      "cpi_from": 296.9,
-     "cpi_to": 330.4,
+     "cpi_to": 331.6,
      "t_from": 2022.57,
-     "t_to": 2025.997,
+     "t_to": 2026.086,
      "pooled": true,
-     "ratio_lo": 0.9265,
-     "ratio_hi": 1.0311,
+     "ratio_lo": 0.9243,
+     "ratio_hi": 1.0336,
      "ci_lo_pct": -2.2,
      "ci_hi_pct": 0.9,
      "ci_level": 80,
-     "adj_ratio": 1.0354,
-     "cagr_adj_pct": 1.0,
-     "adj_miles": 4800,
-     "adj_from": 88.5
+     "adj_ratio": 1.0406,
+     "cagr_adj_pct": 1.1,
+     "adj_miles": 4900,
+     "adj_from": 88.4
     },
     "w5": {
      "from_year": 2021,
@@ -6221,55 +6221,55 @@
      "from": 88.5,
      "to": 86.5,
      "n_from": 3,
-     "n_to": 10,
+     "n_to": 11,
      "total_pct": -2.3,
-     "cagr_pct": -0.7,
-     "span_years": 3.43,
+     "cagr_pct": -0.6,
+     "span_years": 3.52,
      "cpi_from": 296.9,
-     "cpi_to": 330.4,
+     "cpi_to": 331.6,
      "t_from": 2022.57,
-     "t_to": 2025.997,
+     "t_to": 2026.086,
      "pooled": true,
-     "ratio_lo": 0.9265,
-     "ratio_hi": 1.0311,
+     "ratio_lo": 0.9243,
+     "ratio_hi": 1.0336,
      "ci_lo_pct": -2.2,
      "ci_hi_pct": 0.9,
      "ci_level": 80,
-     "adj_ratio": 1.0354,
-     "cagr_adj_pct": 1.0,
-     "adj_miles": 4800,
-     "adj_from": 88.5
+     "adj_ratio": 1.0406,
+     "cagr_adj_pct": 1.1,
+     "adj_miles": 4900,
+     "adj_from": 88.4
     }
    },
    "recent": {
-    "value": 89.9,
-    "n": 5,
+    "value": 91.6,
+    "n": 6,
     "from": "2026-02-10",
-    "to": "2026-11-24",
+    "to": "2026-12-23",
     "min_miles": null,
     "method": "est",
-    "miles": 4800,
-    "lo": 77.7,
-    "hi": 104.0,
+    "miles": 4900,
+    "lo": 83.2,
+    "hi": 100.8,
     "median_rule": 86.5
    },
    "est": {
-    "value": 89.9,
-    "lo": 77.7,
-    "hi": 104.0,
-    "sale_lo": 75.6,
-    "sale_hi": 106.9,
-    "miles": 4800,
-    "gamma": -0.164,
-    "n": 5,
+    "value": 91.6,
+    "lo": 83.2,
+    "hi": 100.8,
+    "sale_lo": 81.3,
+    "sale_hi": 103.2,
+    "miles": 4900,
+    "gamma": -0.165,
+    "n": 6,
     "from": "2026-02-10",
-    "to": "2026-11-24",
-    "n_eff": 3.5,
-    "newest_days": 30,
+    "to": "2026-12-23",
+    "n_eff": 4.1,
+    "newest_days": 1,
     "half_life": 90,
-    "spread_pct": 6.3,
+    "spread_pct": 4.8,
     "odo_lo": 1500,
-    "odo_hi": 15000,
+    "odo_hi": 18000,
     "median_rule": 86.5
    }
   },
@@ -6391,16 +6391,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 1100,
-    "lo": 76.5,
+    "lo": 76.4,
     "hi": 99.7,
     "median_rule": 82.0
    },
    "est": {
     "value": 87.3,
-    "lo": 76.5,
+    "lo": 76.4,
     "hi": 99.7,
-    "sale_lo": 74.9,
-    "sale_hi": 101.8,
+    "sale_lo": 74.8,
+    "sale_hi": 101.9,
     "miles": 1100,
     "gamma": -0.194,
     "n": 14,
@@ -6425,15 +6425,15 @@
     194.3,
     205.0,
     168.8,
-    235.4
+    235.2
    ],
    "proj": [
-    235.4,
-    253.1,
-    272.0,
-    292.4,
-    314.4,
-    337.9
+    235.2,
+    252.8,
+    271.8,
+    292.2,
+    314.1,
+    337.7
    ],
    "maint": 6,
    "cagr": {
@@ -6467,10 +6467,10 @@
      "ci_lo_pct": 5.0,
      "ci_hi_pct": 10.0,
      "ci_level": 80,
-     "adj_ratio": 1.5677,
+     "adj_ratio": 1.5688,
      "cagr_adj_pct": 9.0,
      "adj_miles": 25000,
-     "adj_from": 128.7
+     "adj_from": 128.6
     },
     "w10": {
      "from_year": 2017,
@@ -6494,7 +6494,7 @@
      "ci_lo_pct": 3.8,
      "ci_hi_pct": 8.5,
      "ci_level": 80,
-     "adj_ratio": 1.5987,
+     "adj_ratio": 1.5993,
      "cagr_adj_pct": 6.4,
      "adj_miles": 25000,
      "adj_from": 126.2
@@ -6599,10 +6599,10 @@
      "ci_lo_pct": 16.6,
      "ci_hi_pct": 43.4,
      "ci_level": 80,
-     "adj_ratio": 1.2855,
+     "adj_ratio": 1.2863,
      "cagr_adj_pct": 24.2,
      "adj_miles": 25000,
-     "adj_from": 171.4
+     "adj_from": 171.3
     },
     "w2": {
      "from_year": 2023,
@@ -6626,10 +6626,10 @@
      "ci_lo_pct": -4.7,
      "ci_hi_pct": 4.1,
      "ci_level": 80,
-     "adj_ratio": 1.0743,
+     "adj_ratio": 1.0741,
      "cagr_adj_pct": 3.5,
      "adj_miles": 25000,
-     "adj_from": 187.8
+     "adj_from": 187.9
     },
     "w3": {
      "from_year": 2022,
@@ -6680,7 +6680,7 @@
      "ci_lo_pct": 1.3,
      "ci_hi_pct": 7.1,
      "ci_level": 80,
-     "adj_ratio": 1.2827,
+     "adj_ratio": 1.2833,
      "cagr_adj_pct": 6.5,
      "adj_miles": 25000,
      "adj_from": 157.3
@@ -6707,10 +6707,10 @@
      "ci_lo_pct": 5.0,
      "ci_hi_pct": 10.0,
      "ci_level": 80,
-     "adj_ratio": 1.5677,
+     "adj_ratio": 1.5688,
      "cagr_adj_pct": 9.0,
      "adj_miles": 25000,
-     "adj_from": 128.7
+     "adj_from": 128.6
     },
     "w6": {
      "from_year": 2019,
@@ -6734,7 +6734,7 @@
      "ci_lo_pct": 7.9,
      "ci_hi_pct": 12.6,
      "ci_level": 80,
-     "adj_ratio": 1.8654,
+     "adj_ratio": 1.8651,
      "cagr_adj_pct": 11.3,
      "adj_miles": 25000,
      "adj_from": 108.2
@@ -6761,10 +6761,10 @@
      "ci_lo_pct": 5.7,
      "ci_hi_pct": 9.9,
      "ci_level": 80,
-     "adj_ratio": 1.7604,
+     "adj_ratio": 1.7619,
      "cagr_adj_pct": 8.3,
      "adj_miles": 25000,
-     "adj_from": 114.6
+     "adj_from": 114.5
     },
     "w8": {
      "from_year": 2017,
@@ -6788,7 +6788,7 @@
      "ci_lo_pct": 3.8,
      "ci_hi_pct": 8.5,
      "ci_level": 80,
-     "adj_ratio": 1.5987,
+     "adj_ratio": 1.5993,
      "cagr_adj_pct": 6.4,
      "adj_miles": 25000,
      "adj_from": 126.2
@@ -6815,7 +6815,7 @@
      "ci_lo_pct": 3.8,
      "ci_hi_pct": 8.5,
      "ci_level": 80,
-     "adj_ratio": 1.5987,
+     "adj_ratio": 1.5993,
      "cagr_adj_pct": 6.4,
      "adj_miles": 25000,
      "adj_from": 126.2
@@ -6842,7 +6842,7 @@
      "ci_lo_pct": 3.8,
      "ci_hi_pct": 8.5,
      "ci_level": 80,
-     "adj_ratio": 1.5987,
+     "adj_ratio": 1.5993,
      "cagr_adj_pct": 6.4,
      "adj_miles": 25000,
      "adj_from": 126.2
@@ -6852,7 +6852,7 @@
     "min_miles": 30000,
     "max_miles": 50000,
     "n_comps": 40,
-    "latest": 203.3,
+    "latest": 203.2,
     "appr": {
      "w5": {
       "from_year": 2020,
@@ -6876,7 +6876,7 @@
       "ci_lo_pct": 6.7,
       "ci_hi_pct": 9.8,
       "ci_level": 80,
-      "adj_ratio": 1.5066,
+      "adj_ratio": 1.5067,
       "cagr_adj_pct": 8.2,
       "adj_miles": 37000,
       "adj_from": 113.5
@@ -6903,10 +6903,10 @@
       "ci_lo_pct": 4.9,
       "ci_hi_pct": 7.8,
       "ci_level": 80,
-      "adj_ratio": 1.6681,
+      "adj_ratio": 1.6683,
       "cagr_adj_pct": 6.6,
       "adj_miles": 37000,
-      "adj_from": 102.6
+      "adj_from": 102.5
      }
     },
     "appr_n": {
@@ -6932,7 +6932,7 @@
       "ci_lo_pct": 5.1,
       "ci_hi_pct": 19.7,
       "ci_level": 80,
-      "adj_ratio": 1.1561,
+      "adj_ratio": 1.1562,
       "cagr_adj_pct": 13.7,
       "adj_miles": 37000,
       "adj_from": 159.0
@@ -6959,10 +6959,10 @@
       "ci_lo_pct": 6.9,
       "ci_hi_pct": 12.6,
       "ci_level": 80,
-      "adj_ratio": 1.196,
+      "adj_ratio": 1.1958,
       "cagr_adj_pct": 8.0,
       "adj_miles": 37000,
-      "adj_from": 143.0
+      "adj_from": 143.1
      },
      "w3": {
       "from_year": 2022,
@@ -6986,8 +6986,8 @@
       "ci_lo_pct": 2.5,
       "ci_hi_pct": 6.2,
       "ci_level": 80,
-      "adj_ratio": 1.1659,
-      "cagr_adj_pct": 5.0,
+      "adj_ratio": 1.166,
+      "cagr_adj_pct": 5.1,
       "adj_miles": 37000,
       "adj_from": 146.7
      },
@@ -7013,8 +7013,8 @@
       "ci_lo_pct": 1.9,
       "ci_hi_pct": 5.6,
       "ci_level": 80,
-      "adj_ratio": 1.184,
-      "cagr_adj_pct": 4.3,
+      "adj_ratio": 1.1841,
+      "cagr_adj_pct": 4.4,
       "adj_miles": 37000,
       "adj_from": 144.5
      },
@@ -7040,7 +7040,7 @@
       "ci_lo_pct": 6.7,
       "ci_hi_pct": 9.8,
       "ci_level": 80,
-      "adj_ratio": 1.5066,
+      "adj_ratio": 1.5067,
       "cagr_adj_pct": 8.2,
       "adj_miles": 37000,
       "adj_from": 113.5
@@ -7067,7 +7067,7 @@
       "ci_lo_pct": 6.3,
       "ci_hi_pct": 9.3,
       "ci_level": 80,
-      "adj_ratio": 1.5066,
+      "adj_ratio": 1.5067,
       "cagr_adj_pct": 7.8,
       "adj_miles": 37000,
       "adj_from": 113.5
@@ -7121,10 +7121,10 @@
       "ci_lo_pct": 4.9,
       "ci_hi_pct": 7.8,
       "ci_level": 80,
-      "adj_ratio": 1.6681,
+      "adj_ratio": 1.6683,
       "cagr_adj_pct": 6.6,
       "adj_miles": 37000,
-      "adj_from": 102.6
+      "adj_from": 102.5
      },
      "w9": {
       "from_year": 2017,
@@ -7148,10 +7148,10 @@
       "ci_lo_pct": 4.9,
       "ci_hi_pct": 7.8,
       "ci_level": 80,
-      "adj_ratio": 1.6681,
+      "adj_ratio": 1.6683,
       "cagr_adj_pct": 6.6,
       "adj_miles": 37000,
-      "adj_from": 102.6
+      "adj_from": 102.5
      },
      "w10": {
       "from_year": 2017,
@@ -7175,35 +7175,35 @@
       "ci_lo_pct": 4.9,
       "ci_hi_pct": 7.8,
       "ci_level": 80,
-      "adj_ratio": 1.6681,
+      "adj_ratio": 1.6683,
       "cagr_adj_pct": 6.6,
       "adj_miles": 37000,
-      "adj_from": 102.6
+      "adj_from": 102.5
      }
     },
     "latest_median": 232.0,
     "est_miles": 40000
    },
    "recent": {
-    "value": 235.4,
+    "value": 235.2,
     "n": 33,
     "from": "2025-12-29",
     "to": "2026-12-22",
     "min_miles": null,
     "method": "est",
     "miles": 25000,
-    "lo": 204.8,
-    "hi": 270.5,
+    "lo": 204.5,
+    "hi": 270.4,
     "median_rule": 231.0
    },
    "est": {
-    "value": 235.4,
-    "lo": 204.8,
-    "hi": 270.5,
-    "sale_lo": 159.6,
-    "sale_hi": 347.1,
+    "value": 235.2,
+    "lo": 204.5,
+    "hi": 270.4,
+    "sale_lo": 159.4,
+    "sale_hi": 347.0,
     "miles": 25000,
-    "gamma": -0.361,
+    "gamma": -0.36,
     "n": 33,
     "from": "2025-12-29",
     "to": "2026-12-22",
@@ -7987,13 +7987,13 @@
     "method": "est",
     "miles": 29000,
     "lo": 217.6,
-    "hi": 350.2,
+    "hi": 350.3,
     "median_rule": 355.4
    },
    "est": {
     "value": 276.1,
     "lo": 217.6,
-    "hi": 350.2,
+    "hi": 350.3,
     "sale_lo": 177.7,
     "sale_hi": 428.9,
     "miles": 29000,
@@ -8577,16 +8577,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 31000,
-    "lo": 204.4,
-    "hi": 282.4,
+    "lo": 204.3,
+    "hi": 282.5,
     "median_rule": 251.0
    },
    "est": {
     "value": 240.3,
-    "lo": 204.4,
-    "hi": 282.4,
-    "sale_lo": 179.5,
-    "sale_hi": 321.6,
+    "lo": 204.3,
+    "hi": 282.5,
+    "sale_lo": 179.4,
+    "sale_hi": 321.7,
     "miles": 31000,
     "gamma": -0.274,
     "n": 7,
@@ -8890,16 +8890,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 3800,
-    "lo": 910.4,
-    "hi": 3546.0,
+    "lo": 909.9,
+    "hi": 3548.0,
     "median_rule": 1810.4
    },
    "est": {
     "value": 1796.7,
-    "lo": 910.4,
-    "hi": 3546.0,
-    "sale_lo": 870.3,
-    "sale_hi": 3709.3,
+    "lo": 909.9,
+    "hi": 3548.0,
+    "sale_lo": 869.8,
+    "sale_hi": 3711.5,
     "miles": 3800,
     "gamma": -0.235,
     "n": 4,
@@ -8924,15 +8924,15 @@
     414.5,
     424.0,
     491.5,
-    704.7
+    704.6
    ],
    "proj": [
-    704.7,
-    772.4,
-    846.5,
-    927.8,
-    1016.8,
-    1114.4
+    704.6,
+    772.2,
+    846.4,
+    927.6,
+    1016.7,
+    1114.3
    ],
    "maint": 3,
    "cagr": {
@@ -8966,7 +8966,7 @@
      "ci_lo_pct": 8.7,
      "ci_hi_pct": 10.5,
      "ci_level": 80,
-     "adj_ratio": 1.5738,
+     "adj_ratio": 1.5731,
      "cagr_adj_pct": 10.0,
      "adj_miles": 3600,
      "adj_from": 360.0
@@ -8993,10 +8993,10 @@
      "ci_lo_pct": 8.9,
      "ci_hi_pct": 12.6,
      "ci_level": 80,
-     "adj_ratio": 2.1566,
+     "adj_ratio": 2.155,
      "cagr_adj_pct": 10.6,
      "adj_miles": 3600,
-     "adj_from": 262.7
+     "adj_from": 262.8
     }
    },
    "annual": [
@@ -9103,10 +9103,10 @@
      "ci_lo_pct": 27.3,
      "ci_hi_pct": 39.1,
      "ci_level": 80,
-     "adj_ratio": 1.4053,
-     "cagr_adj_pct": 39.1,
+     "adj_ratio": 1.4038,
+     "cagr_adj_pct": 39.0,
      "adj_miles": 3600,
-     "adj_from": 491.7
+     "adj_from": 492.3
     },
     "w2": {
      "from_year": 2023,
@@ -9130,10 +9130,10 @@
      "ci_lo_pct": 13.1,
      "ci_hi_pct": 16.8,
      "ci_level": 80,
-     "adj_ratio": 1.3469,
+     "adj_ratio": 1.3451,
      "cagr_adj_pct": 16.1,
      "adj_miles": 3600,
-     "adj_from": 420.7
+     "adj_from": 421.0
     },
     "w3": {
      "from_year": 2022,
@@ -9157,10 +9157,10 @@
      "ci_lo_pct": 7.8,
      "ci_hi_pct": 10.1,
      "ci_level": 80,
-     "adj_ratio": 1.3163,
+     "adj_ratio": 1.3153,
      "cagr_adj_pct": 9.6,
      "adj_miles": 3600,
-     "adj_from": 430.4
+     "adj_from": 430.6
     },
     "w4": {
      "from_year": 2021,
@@ -9184,10 +9184,10 @@
      "ci_lo_pct": 7.1,
      "ci_hi_pct": 9.0,
      "ci_level": 80,
-     "adj_ratio": 1.351,
+     "adj_ratio": 1.3491,
      "cagr_adj_pct": 8.1,
      "adj_miles": 3600,
-     "adj_from": 419.4
+     "adj_from": 419.8
     },
     "w5": {
      "from_year": 2020,
@@ -9211,7 +9211,7 @@
      "ci_lo_pct": 8.7,
      "ci_hi_pct": 10.5,
      "ci_level": 80,
-     "adj_ratio": 1.5738,
+     "adj_ratio": 1.5731,
      "cagr_adj_pct": 10.0,
      "adj_miles": 3600,
      "adj_from": 360.0
@@ -9238,10 +9238,10 @@
      "ci_lo_pct": 9.8,
      "ci_hi_pct": 12.0,
      "ci_level": 80,
-     "adj_ratio": 1.8652,
-     "cagr_adj_pct": 12.0,
+     "adj_ratio": 1.867,
+     "cagr_adj_pct": 12.1,
      "adj_miles": 3600,
-     "adj_from": 303.8
+     "adj_from": 303.3
     },
     "w7": {
      "from_year": 2018,
@@ -9265,10 +9265,10 @@
      "ci_lo_pct": 10.2,
      "ci_hi_pct": 13.2,
      "ci_level": 80,
-     "adj_ratio": 2.0863,
+     "adj_ratio": 2.0844,
      "cagr_adj_pct": 11.3,
      "adj_miles": 3600,
-     "adj_from": 271.6
+     "adj_from": 271.7
     },
     "w8": {
      "from_year": 2017,
@@ -9292,10 +9292,10 @@
      "ci_lo_pct": 8.9,
      "ci_hi_pct": 12.6,
      "ci_level": 80,
-     "adj_ratio": 2.1566,
+     "adj_ratio": 2.155,
      "cagr_adj_pct": 10.6,
      "adj_miles": 3600,
-     "adj_from": 262.7
+     "adj_from": 262.8
     },
     "w9": {
      "from_year": 2017,
@@ -9319,10 +9319,10 @@
      "ci_lo_pct": 8.9,
      "ci_hi_pct": 12.6,
      "ci_level": 80,
-     "adj_ratio": 2.1566,
+     "adj_ratio": 2.155,
      "cagr_adj_pct": 10.6,
      "adj_miles": 3600,
-     "adj_from": 262.7
+     "adj_from": 262.8
     },
     "w10": {
      "from_year": 2017,
@@ -9346,32 +9346,32 @@
      "ci_lo_pct": 8.9,
      "ci_hi_pct": 12.6,
      "ci_level": 80,
-     "adj_ratio": 2.1566,
+     "adj_ratio": 2.155,
      "cagr_adj_pct": 10.6,
      "adj_miles": 3600,
-     "adj_from": 262.7
+     "adj_from": 262.8
     }
    },
    "recent": {
-    "value": 704.7,
+    "value": 704.6,
     "n": 42,
     "from": "2025-12-26",
     "to": "2026-12-22",
     "min_miles": null,
     "method": "est",
     "miles": 3600,
-    "lo": 623.6,
-    "hi": 796.4,
+    "lo": 623.2,
+    "hi": 796.7,
     "median_rule": 700.0
    },
    "est": {
-    "value": 704.7,
-    "lo": 623.6,
-    "hi": 796.4,
-    "sale_lo": 560.2,
-    "sale_hi": 886.6,
+    "value": 704.6,
+    "lo": 623.2,
+    "hi": 796.7,
+    "sale_lo": 559.9,
+    "sale_hi": 886.7,
     "miles": 3600,
-    "gamma": -0.226,
+    "gamma": -0.229,
     "n": 42,
     "from": "2025-12-26",
     "to": "2026-12-22",
@@ -9824,15 +9824,15 @@
     "method": "est",
     "miles": 4400,
     "lo": 148.8,
-    "hi": 199.6,
+    "hi": 199.7,
     "median_rule": 176.0
    },
    "est": {
     "value": 172.4,
     "lo": 148.8,
-    "hi": 199.6,
+    "hi": 199.7,
     "sale_lo": 134.7,
-    "sale_hi": 220.5,
+    "sale_hi": 220.6,
     "miles": 4400,
     "gamma": -0.169,
     "n": 11,
@@ -10137,16 +10137,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 10000,
-    "lo": 412.4,
-    "hi": 534.2,
+    "lo": 412.2,
+    "hi": 534.5,
     "median_rule": 476.0
    },
    "est": {
     "value": 469.4,
-    "lo": 412.4,
-    "hi": 534.2,
-    "sale_lo": 407.6,
-    "sale_hi": 540.5,
+    "lo": 412.2,
+    "hi": 534.5,
+    "sale_lo": 407.4,
+    "sale_hi": 540.8,
     "miles": 10000,
     "gamma": -0.249,
     "n": 4,
@@ -10397,16 +10397,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 9500,
-    "lo": 357.3,
-    "hi": 665.8,
+    "lo": 357.2,
+    "hi": 666.1,
     "median_rule": 425.0
    },
    "est": {
     "value": 487.8,
-    "lo": 357.3,
-    "hi": 665.8,
-    "sale_lo": 319.1,
-    "sale_hi": 745.6,
+    "lo": 357.2,
+    "hi": 666.1,
+    "sale_lo": 319.0,
+    "sale_hi": 745.9,
     "miles": 9500,
     "gamma": -0.24,
     "n": 3,
@@ -10732,16 +10732,16 @@
     "min_miles": null,
     "method": "est",
     "miles": 16000,
-    "lo": 340.2,
-    "hi": 666.6,
+    "lo": 340.0,
+    "hi": 667.0,
     "median_rule": 575.0
    },
    "est": {
     "value": 476.2,
-    "lo": 340.2,
-    "hi": 666.6,
-    "sale_lo": 296.7,
-    "sale_hi": 764.2,
+    "lo": 340.0,
+    "hi": 667.0,
+    "sale_lo": 296.6,
+    "sale_hi": 764.5,
     "miles": 16000,
     "gamma": -0.23,
     "n": 6,
@@ -11046,23 +11046,23 @@
     "min_miles": null,
     "method": "est",
     "miles": 7000,
-    "lo": 203.6,
-    "hi": 495.8,
+    "lo": 203.5,
+    "hi": 496.0,
     "median_rule": 305.0
    },
    "est": {
     "value": 317.7,
-    "lo": 203.6,
-    "hi": 495.8,
+    "lo": 203.5,
+    "hi": 496.0,
     "sale_lo": 166.3,
-    "sale_hi": 607.0,
+    "sale_hi": 607.2,
     "miles": 7000,
     "gamma": -0.2,
     "n": 3,
     "from": "2025-10-20",
     "to": "2026-11-13",
     "n_eff": 3.3,
-    "newest_days": 40,
+    "newest_days": 41,
     "half_life": 304,
     "spread_pct": 39.5,
     "odo_lo": 3000,
@@ -11080,15 +11080,15 @@
     290.5,
     336.5,
     382.5,
-    566.6
+    569.5
    ],
    "proj": [
-    566.6,
-    623.3,
-    685.6,
-    754.1,
-    829.6,
-    912.5
+    569.5,
+    626.5,
+    689.1,
+    758.0,
+    833.8,
+    917.2
    ],
    "maint": 8,
    "cagr": {
@@ -11122,10 +11122,10 @@
      "ci_lo_pct": 15.7,
      "ci_hi_pct": 26.5,
      "ci_level": 80,
-     "adj_ratio": 2.0986,
-     "cagr_adj_pct": 25.5,
+     "adj_ratio": 2.0851,
+     "cagr_adj_pct": 25.3,
      "adj_miles": 10000,
-     "adj_from": 242.6
+     "adj_from": 244.0
     }
    },
    "appr_n": {
@@ -11151,10 +11151,10 @@
      "ci_lo_pct": 26.5,
      "ci_hi_pct": 71.5,
      "ci_level": 80,
-     "adj_ratio": 1.4008,
-     "cagr_adj_pct": 40.4,
+     "adj_ratio": 1.4084,
+     "cagr_adj_pct": 41.2,
      "adj_miles": 10000,
-     "adj_from": 380.1
+     "adj_from": 380.3
     },
     "w2": {
      "from_year": 2023,
@@ -11178,10 +11178,10 @@
      "ci_lo_pct": 10.0,
      "ci_hi_pct": 22.8,
      "ci_level": 80,
-     "adj_ratio": 1.9551,
-     "cagr_adj_pct": 23.8,
+     "adj_ratio": 1.9505,
+     "cagr_adj_pct": 23.7,
      "adj_miles": 10000,
-     "adj_from": 260.4
+     "adj_from": 260.8
     },
     "w3": {
      "from_year": 2022,
@@ -11205,10 +11205,10 @@
      "ci_lo_pct": 15.7,
      "ci_hi_pct": 26.5,
      "ci_level": 80,
-     "adj_ratio": 2.0986,
-     "cagr_adj_pct": 25.5,
+     "adj_ratio": 2.0851,
+     "cagr_adj_pct": 25.3,
      "adj_miles": 10000,
-     "adj_from": 242.6
+     "adj_from": 244.0
     },
     "w4": {
      "from_year": 2022,
@@ -11232,10 +11232,10 @@
      "ci_lo_pct": 15.7,
      "ci_hi_pct": 26.5,
      "ci_level": 80,
-     "adj_ratio": 2.0986,
-     "cagr_adj_pct": 25.5,
+     "adj_ratio": 2.0851,
+     "cagr_adj_pct": 25.3,
      "adj_miles": 10000,
-     "adj_from": 242.6
+     "adj_from": 244.0
     },
     "w5": {
      "from_year": 2022,
@@ -11259,10 +11259,10 @@
      "ci_lo_pct": 15.7,
      "ci_hi_pct": 26.5,
      "ci_level": 80,
-     "adj_ratio": 2.0986,
-     "cagr_adj_pct": 25.5,
+     "adj_ratio": 2.0851,
+     "cagr_adj_pct": 25.3,
      "adj_miles": 10000,
-     "adj_from": 242.6
+     "adj_from": 244.0
     }
    },
    "annual": [
@@ -11299,32 +11299,32 @@
     }
    },
    "recent": {
-    "value": 566.6,
-    "n": 9,
-    "from": "2025-12-24",
+    "value": 569.5,
+    "n": 8,
+    "from": "2026-02-24",
     "to": "2026-10-30",
     "min_miles": null,
     "method": "est",
     "miles": 10000,
-    "lo": 481.5,
-    "hi": 666.9,
+    "lo": 482.2,
+    "hi": 672.7,
     "median_rule": 750.0
    },
    "est": {
-    "value": 566.6,
-    "lo": 481.5,
-    "hi": 666.9,
-    "sale_lo": 427.9,
-    "sale_hi": 750.3,
+    "value": 569.5,
+    "lo": 482.2,
+    "hi": 672.7,
+    "sale_lo": 425.3,
+    "sale_hi": 762.6,
     "miles": 10000,
-    "gamma": -0.372,
-    "n": 9,
-    "from": "2025-12-24",
+    "gamma": -0.365,
+    "n": 8,
+    "from": "2026-02-24",
     "to": "2026-10-30",
     "n_eff": 7.0,
     "newest_days": 55,
     "half_life": 90,
-    "spread_pct": 18.0,
+    "spread_pct": 19.0,
     "odo_lo": 1500,
     "odo_hi": 23000,
     "median_rule": 750.0
@@ -11686,8 +11686,8 @@
     "min_miles": 30000,
     "method": "est",
     "miles": 40000,
-    "lo": 259.1,
-    "hi": 343.8,
+    "lo": 258.9,
+    "hi": 343.9,
     "median_rule": 257.5
    },
    "asking": 293,
@@ -11704,17 +11704,17 @@
    },
    "est": {
     "value": 298.4,
-    "lo": 259.1,
-    "hi": 343.8,
-    "sale_lo": 234.2,
-    "sale_hi": 380.3,
+    "lo": 258.9,
+    "hi": 343.9,
+    "sale_lo": 234.1,
+    "sale_hi": 380.4,
     "miles": 40000,
     "gamma": -0.252,
     "n": 21,
     "from": "2026-01-14",
     "to": "2026-11-12",
     "n_eff": 17.0,
-    "newest_days": 41,
+    "newest_days": 42,
     "half_life": 90,
     "spread_pct": 15.3,
     "odo_lo": 2900,
@@ -11911,7 +11911,7 @@
    "mileage_adj": 0.82,
    "note": "New model, launched MY2023 - no 2020-22 values exist, so those years are blank and the chart index starts at 2023. Every year is BaT sold medians for non-Z07, no-wing cars (listing-page check) x 0.82 to a 30k-mile basis - BaT has no 30k+ Z06 sales yet; 0.82 is Cars.com's 30k+ vs under-5k-mile asking ratio (2026-11-07). The adopted 2026 value is half that BaT figure and half the asking evidence - Cars.com plus CorvetteForum classifieds asks, each scaled to 30k miles and x 0.86 for ask-to-sold. Projection is depreciation, not appreciation: base -6%/yr, bear -10%, bull -2%.",
    "asking": 100.0,
-   "asking_src": "Cars.com 2026-12-20 (n=3, 30k+ mi; Z07/wing not filterable there)",
+   "asking_src": "Cars.com 2026-12-25 (n=5, 30k+ mi; Z07/wing not filterable there)",
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=chevrolet&models[]=chevrolet-corvette&year_min=2023&keyword=Z06&sort=mileage_desc&maximum_distance=all&zip=94027&page_size=100",
    "asking_pts": [
     [
@@ -11919,12 +11919,20 @@
      48519
     ],
     [
-     101.4,
-     35839
+     105.6,
+     37751
     ],
     [
-     131.5,
-     6148
+     136.2,
+     4284
+    ],
+    [
+     94.9,
+     37461
+    ],
+    [
+     101.4,
+     35839
     ],
     [
      100.0,
@@ -11935,27 +11943,27 @@
      28772
     ],
     [
-     103.6,
+     100.0,
      28067
+    ],
+    [
+     119.0,
+     4475
     ],
     [
      100.0,
      27125
     ],
     [
-     113.0,
+     112.5,
      26977
-    ],
-    [
-     114.2,
-     4000
     ],
     [
      103.8,
      26508
     ],
     [
-     105.1,
+     121.5,
      24098
     ],
     [
@@ -11963,20 +11971,12 @@
      24051
     ],
     [
-     96.3,
-     23150
+     97.3,
+     4358
     ],
     [
      104.1,
      22756
-    ],
-    [
-     104.2,
-     8999
-    ],
-    [
-     107.9,
-     22718
     ],
     [
      143.1,
@@ -11991,24 +11991,24 @@
      22308
     ],
     [
-     96.3,
-     21945
+     103.0,
+     21931
     ],
     [
-     113.4,
-     7939
+     98.8,
+     5650
     ],
     [
      112.4,
      20872
     ],
     [
-     102.6,
+     102.3,
      20659
     ],
     [
-     111.0,
-     20554
+     116.2,
+     20239
     ]
    ],
    "annual_raw": [
@@ -12057,7 +12057,7 @@
    "forum": {
     "src": "CorvetteForum",
     "url": "https://www.corvetteforum.com/forums/c8-corvettes-for-sale-178/",
-    "updated": "2026-12-24",
+    "updated": "2026-12-25",
     "n": 11,
     "median": 115.0,
     "asks": [
@@ -12198,8 +12198,8 @@
     "min_miles": null,
     "method": "est",
     "miles": 3700,
-    "lo": 223.6,
-    "hi": 351.9,
+    "lo": 223.5,
+    "hi": 352.1,
     "median_rule": 279.0
    },
    "src": "bat",
@@ -12326,17 +12326,17 @@
    "note": "Few BaT sales so far: rear-drive EVOs rarely come up and many end unsold, so the trend and projection are a rough guide. Model launched MY2020.",
    "est": {
     "value": 280.5,
-    "lo": 223.6,
-    "hi": 351.9,
-    "sale_lo": 220.7,
-    "sale_hi": 356.6,
+    "lo": 223.5,
+    "hi": 352.1,
+    "sale_lo": 220.5,
+    "sale_hi": 356.8,
     "miles": 3700,
     "gamma": -0.177,
     "n": 3,
     "from": "2026-02-09",
     "to": "2026-11-17",
     "n_eff": 3.2,
-    "newest_days": 36,
+    "newest_days": 37,
     "half_life": 304,
     "spread_pct": 2.3,
     "odo_lo": 451,
@@ -12402,7 +12402,7 @@
    "asking_src": "CarGurus 2026-12-15 (n=2: 2022, 46,551 mi, $259,998; 2021, 45,465 mi, $249,900; clean history; not auto-refreshed)"
   }
  },
- "bat_status": "Acura NSX (NA2 manual): 101 comps, 22 driven | Ferrari 360 (gated manual): 176 comps, 42 driven | Audi R8 gen1 V10 (gated): 91 comps, 18 driven | Corvette split-window (1963): CSV only | Porsche 997.2 Turbo S: 82 comps, 21 driven | Ferrari 328 GTS/GTB: 209 comps, 71 driven | Alfa Romeo GTV 1750/2000: 319 comps, 59 driven | Porsche Singer 911: 21 comps | Volvo P1800 (1800 family): CSV only | Ferrari Dino 246 GT/GTS: 68 comps, 25 driven | Lotus Evora GT (2020-21): 19 comps | Lotus Emira V6 (2024-25): 30 comps | Ferrari 550 Maranello: 140 comps, 40 driven | Ferrari F355 Berlinetta (gated manual): 57 comps, 22 driven | Ferrari F355 GTS (gated manual): 40 comps, 21 driven | Porsche Carrera GT: 14 comps | Ford GT (2005-2006): 265 comps | Dodge Viper GTS/GT (Gen 5): 75 comps | Lamborghini Murcielago Roadster 6.2 (e-gear): 13 comps | Lamborghini Murcielago LP640 Roadster (e-gear): 10 comps | Lamborghini Murcielago 6.2 Coupe (6-speed): 24 comps | Lamborghini Murcielago 6.2 Coupe (e-gear): 9 comps | Lamborghini Murcielago LP640 Coupe (e-gear): 15 comps | Ferrari 458 Spider: 75 comps | Chevrolet Corvette C8 Z06 (no Z07/wing): CorvetteForum 11 asks | Chevrolet Corvette C8 Z06 (no Z07/wing): 115 comps | Lamborghini Huracan EVO RWD Coupe: 5 comps | Lamborghini Huracan EVO RWD Spyder: 2 comps | Ferrari 458 Italia: recent 3 sales -> $234.1k | Ferrari 812 Superfast: recent 3 sales -> $440.0k | Ferrari 812 GTS: recent 7 sales -> $767.0k | Ferrari F12 Berlinetta: recent 7 sales -> $428.0k | valuation: ADOPTED - typical miss 13.5% vs 17.8% old rule (blind 16.9%), n=1281 | odometers: 2759 cached, 2 fetched this run | appreciation.csv: 12y x 27 cars",
+ "bat_status": "Acura NSX (NA2 manual): 101 comps, 22 driven | Ferrari 360 (gated manual): 176 comps, 42 driven | Audi R8 gen1 V10 (gated): 91 comps, 18 driven | Corvette split-window (1963): CSV only | Porsche 997.2 Turbo S: 82 comps, 21 driven | Ferrari 328 GTS/GTB: 209 comps, 71 driven | Alfa Romeo GTV 1750/2000: 319 comps, 59 driven | Porsche Singer 911: 21 comps | Volvo P1800 (1800 family): CSV only | Ferrari Dino 246 GT/GTS: 68 comps, 25 driven | Lotus Evora GT (2020-21): 20 comps | Lotus Emira V6 (2024-25): 30 comps | Ferrari 550 Maranello: 140 comps, 40 driven | Ferrari F355 Berlinetta (gated manual): 57 comps, 22 driven | Ferrari F355 GTS (gated manual): 40 comps, 21 driven | Porsche Carrera GT: 14 comps | Ford GT (2005-2006): 265 comps | Dodge Viper GTS/GT (Gen 5): 75 comps | Lamborghini Murcielago Roadster 6.2 (e-gear): 13 comps | Lamborghini Murcielago LP640 Roadster (e-gear): 10 comps | Lamborghini Murcielago 6.2 Coupe (6-speed): 24 comps | Lamborghini Murcielago 6.2 Coupe (e-gear): 9 comps | Lamborghini Murcielago LP640 Coupe (e-gear): 15 comps | Ferrari 458 Spider: 75 comps | Chevrolet Corvette C8 Z06 (no Z07/wing): CorvetteForum 11 asks | Chevrolet Corvette C8 Z06 (no Z07/wing): 115 comps | Lamborghini Huracan EVO RWD Coupe: 5 comps | Lamborghini Huracan EVO RWD Spyder: 2 comps | Ferrari 458 Italia: recent 3 sales -> $234.1k | Ferrari 812 Superfast: recent 3 sales -> $440.0k | Ferrari 812 GTS: recent 7 sales -> $767.0k | Ferrari F12 Berlinetta: recent 7 sales -> $428.0k | valuation: ADOPTED - typical miss 13.5% vs 17.8% old rule (blind 16.9%), n=1282 | odometers: 2760 cached, 1 fetched this run | appreciation.csv: 12y x 27 cars",
  "cpi_by_year": {
   "2014": 236.7,
   "2015": 237.0,
@@ -12695,7 +12695,7 @@
     }
    }
   },
-  "updated": "2026-12-24T20:16Z",
+  "updated": "2026-12-25T09:23Z",
   "status": "S&P 500: 143 months to 2026-11 | AAPL: FAILED (TimeoutError: The read operation timed out)"
  },
  "csv_only": {
@@ -12867,7 +12867,7 @@
   "method": "mileage-standardised, time-weighted median of BaT sold comps",
   "adopted": true,
   "backtest": {
-   "n": 1281,
+   "n": 1282,
    "old_median_pct": 17.8,
    "old_mean_pct": 26.0,
    "new_median_pct": 13.5,
@@ -12879,6 +12879,6 @@
   "backtest_years": 3,
   "offset": 5000.0,
   "half_life": 90.0,
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  }
 }
