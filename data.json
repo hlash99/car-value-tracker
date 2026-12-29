@@ -229,7 +229,7 @@
     "bull": 0.05,
     "bear": -0.02
    },
-   "asking": 480,
+   "asking": 547,
    "sold": 440,
    "factor": 0.925,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-812_superfast&maximum_distance=all&zip=94027",
@@ -243,7 +243,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-12-22 (n=65)",
+   "asking_src": "local Cars.com scrape 2026-12-28 (n=68)",
    "recent": {
     "value": 497.3,
     "n": 12,
@@ -302,7 +302,7 @@
     "bull": 0.05,
     "bear": -0.01
    },
-   "asking": 795,
+   "asking": 793,
    "sold": 751,
    "factor": 0.8,
    "cars_url": "https://www.cars.com/shopping/results/?stock_type=used&makes[]=ferrari&models[]=ferrari-812_gts&maximum_distance=all&zip=94027",
@@ -316,7 +316,7 @@
     },
     "na": null
    },
-   "asking_src": "local Cars.com scrape 2026-12-22 (n=47)",
+   "asking_src": "local Cars.com scrape 2026-12-28 (n=61)",
    "recent": {
     "value": 784.2,
     "n": 26,
@@ -11690,8 +11690,8 @@
     "hi": 345.1,
     "median_rule": 257.5
    },
-   "asking": 293,
-   "asking_src": "local Cars.com scrape 2026-12-22 (n=6)",
+   "asking": 300,
+   "asking_src": "local Cars.com scrape 2026-12-28 (n=7)",
    "production": {
     "last_my": 2015,
     "world": {
@@ -12889,7 +12889,7 @@
    ]
   }
  },
- "local_feed": "2026-12-26 10:29 \u00b7 Ferrari 458 Italia: newest asks are 4d old \u2014 kept $252.9k; Ferrari 458 Spider: newest asks are 4d old \u2014 kept $298.4k; Ferrari 812 Superfast: newest asks are 4d old \u2014 kept $497.3k; Ferrari 812 GTS: newest asks are 4d old \u2014 kept $784.2k",
+ "local_feed": "2026-12-28 18:31 \u00b7 Ferrari 458 Italia: newest asks are 6d old \u2014 kept $257.1k; Ferrari 458 Spider: n=7 asking\u2248$300k, value\u2248$298k (2026-12-28); Ferrari 812 Superfast: n=68 asking\u2248$547k, value\u2248$497k (2026-12-28); Ferrari 812 GTS: n=61 asking\u2248$793k, value\u2248$784k (2026-12-28)",
  "valuation": {
   "method": "mileage-standardised, time-weighted median of BaT sold comps",
   "adopted": true,
