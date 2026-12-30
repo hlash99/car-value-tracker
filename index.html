@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#080d17">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/duo.js"></script>
 <title>Exotic Car Value Tracker — 6-yr history & 5-yr projection</title>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🏎️</text></svg>'>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -278,6 +279,13 @@
     .rr,.rrows{transition:none}
     .cvdots i::after{display:none}
   }
+  /* ---- foldables and small phones ---- */
+  .kpi .k,.rg span,.rt .rv{font-size:11px}
+  @media (max-width:560px){
+    #valTable:not(.allcols) th,#valTable:not(.allcols) td .sub:not(.alt),#valTable .sub.prod a{font-size:11px}
+  }
+  @media (pointer:coarse){.seg button,.timebar button,.colbtn,select.holdin{min-height:38px}.timebar button{min-width:44px}
+    .blk .clps{width:38px;height:38px}button.eng{min-height:36px}.wrap summary{padding:9px 0}}
 </style>
 <link rel="stylesheet" href="sound/sound.css?v=1">
 </head>
@@ -493,6 +501,16 @@ try{const v=localStorage.getItem("cvPlotN"); if(v==="15"||v==="all") state.plotN
    always list every car; AAPL and the S&P 500 are always drawn where a chart
    carries them. */
 const PLOT_N=15;
+/* narrow screens: legends drop the bracketed detail when the rest of the name is still unique, so they fit above the chart */
+const narrow=()=>innerWidth<=560;
+function shortLegend(chart){
+  const L=Chart.defaults.plugins.legend.labels.generateLabels(chart);
+  if(!narrow())return L;
+  const cut=t=>t.replace(/ \((?!proj)[^)]*\)/,""),n={};
+  L.forEach(i=>{n[cut(i.text)]=(n[cut(i.text)]||0)+1;});
+  L.forEach(i=>{if(n[cut(i.text)]===1)i.text=cut(i.text);});
+  return L;
+}
 function plotCars(){
   if(state.plotN==="all") return carList();
   const top=sortedRows().slice(0,PLOT_N).map(r=>r.name);
@@ -1199,10 +1217,10 @@ function drawTraj(){
   // toggles the car's history and projection together.
   const tick=v=>{const e=Math.floor(Math.log10(v)),m=Math.round(v/Math.pow(10,e));
     return [1,2,5].includes(m)?(v>=1000?"$"+(v/1000)+"M":"$"+v+"k"):"";};
-  $("#chartTraj").parentNode.style.height="460px";
+  $("#chartTraj").parentNode.style.height=narrow()?"540px":"460px";
   charts.traj=new Chart($("#chartTraj"),{type:"line",data:{labels,datasets:ds},
     options:{responsive:true,maintainAspectRatio:false,plugins:{
-      legend:{display:true,labels:{boxWidth:10,font:{size:11},usePointStyle:true,pointStyle:"line",
+      legend:{display:true,labels:{boxWidth:10,font:{size:11},usePointStyle:true,pointStyle:"line",generateLabels:shortLegend,
         filter:i=>!/ \(proj\)$/.test(i.text)},
         onClick:(e,item,leg)=>{const ch=leg.chart,i=item.datasetIndex,hide=ch.isDatasetVisible(i);
           [i,i+1].forEach(k=>ch.setDatasetVisibility(k,!hide));ch.update();}},
@@ -1394,14 +1412,14 @@ function drawYoY(){
   // first and every bar printed an unformatted float. One block now, and bar
   // labels only once the legend has narrowed the chart to a readable few.
   const few=c=>c.chart.data.datasets.filter((d,i)=>c.chart.isDatasetVisible(i)).length<=6;
-  $("#chartYoY").parentNode.style.height="440px";
+  $("#chartYoY").parentNode.style.height=narrow()?"500px":"440px";
   charts.yoy=new Chart($("#chartYoY"),{type:"bar",plugins:[ChartDataLabels],data:{labels,datasets:ds},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{
         datalabels:{display:few,anchor:e=>e.dataset.data[e.dataIndex]>=0?"end":"start",
           align:e=>e.dataset.data[e.dataIndex]>=0?"end":"start",rotation:-90,clamp:true,
           formatter:v=>(v===null||v===undefined)?"":pct0(v),font:{size:9},color:"#888"},
-        legend:{labels:{boxWidth:10,font:{size:11},usePointStyle:true,pointStyle:"rect"}},
+        legend:{labels:{boxWidth:10,font:{size:11},usePointStyle:true,pointStyle:"rect",generateLabels:shortLegend}},
         tooltip:{callbacks:{label:c=>c.dataset.label+": "+pct(c.parsed.y)}}},
       scales:{y:{title:{display:true,text:(real?"real ":"")+"YoY %"},ticks:{callback:v=>pct0(v)}}}}});
 }
