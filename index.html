@@ -238,6 +238,23 @@
   .js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
   .js-reveal .reveal.in{opacity:1;transform:none}
 
+  /* ---- price by date and mileage ---- */
+  .dmbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+  .dmbar label{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+  .dmbar select{width:auto;min-width:0;max-width:min(270px,68vw);padding:5px 7px}
+  .dmbar .seg{margin-left:auto}
+  .dmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+  .dmgrid .chartbox{margin-top:0;display:flex;flex-direction:column}
+  .dmgrid .chartwrap{height:330px;margin-top:auto}
+  .dmhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:13px}
+  .dmramp{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .dmramp i{width:74px;height:8px;border-radius:99px}
+  .dmcap{font-size:12px;color:var(--muted);margin:4px 0 8px;line-height:1.5}
+  .dmpick{margin-top:12px;border:1px solid rgba(255,138,61,.25);border-radius:14px;padding:10px 14px;font-size:13px;background:rgba(255,255,255,.03);overflow-wrap:anywhere}
+  .dmpick b{font-size:16px}
+  #dmList td{white-space:nowrap}#dmList td:first-child{white-space:normal;min-width:150px}
+  @media(max-width:560px){.dmgrid .chartwrap{height:290px}.dmbar .seg{margin-left:0}}
+
   @media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .colbtn{display:none}
   @media(max-width:560px){
@@ -346,6 +363,16 @@
     <p class="tnote">Net $/yr to hold assumes the money would otherwise earn
       <input class="holdin" id="holdOpp" type="number" step="0.5" min="0" max="20">%/yr and insurance costs
       <input class="holdin" id="holdIns" type="number" step="0.1" min="0" max="5">% of value/yr.</p>
+  </div></section>
+
+  <section class="blk" data-blk="mileage" id="dmBlk" style="display:none"><h3><span class="grip" draggable="true" title="Drag to reorder">⠿</span><span class="ht">Price by date and mileage</span><button class="clps" title="Collapse / expand">▾</button></h3>
+  <div class="bwrap">
+    <div class="dmbar"><label>Car <select class="holdin" id="dmA"></select></label><label>beside <select class="holdin" id="dmB"></select></label>
+      <div class="seg" id="dmSpan"><button data-v="1">1 yr</button><button data-v="3">3 yrs</button><button data-v="5">5 yrs</button><button data-v="0">All</button></div></div>
+    <div class="dmgrid" id="dmGrid"></div>
+    <div class="dmpick" id="dmPick" aria-live="polite">Tap a dot to see that sale.</div>
+    <details><summary id="dmSum">List the sales</summary><div class="tablescroll" style="max-height:420px;overflow:auto;margin-top:8px"><table id="dmList"></table></div></details>
+    <p class="tnote" id="dmNote"></p>
   </div></section>
 
   <section class="blk" data-blk="indexed"><h3><span class="grip" draggable="true" title="Drag to reorder">⠿</span><span class="ht">Growth indexed to 2020 = 100</span><button class="clps" title="Collapse / expand">▾</button></h3>
@@ -700,6 +727,7 @@ function init(){
   renderTable();drawPlots();initCross();renderProjTable();renderEvid();renderYear();renderRef();
   try{initPricer();}catch(e){console.warn("pricer",e);}
   initBlocks();
+  initMileage().catch(e=>{console.warn("mileage graph",e);$("#dmBlk").style.display="none";});   // the rest of the page never depends on it
 }
 
 /* ── cross-device layout sync ──
@@ -788,6 +816,8 @@ function initBlocks(){
   // yearly block) — blocks always stay above it and the footer
   const anchor=c.querySelector(":scope > details");
   let ord=[];try{ord=JSON.parse(localStorage.getItem("cvOrder")||"[]")}catch(e){}
+  // a section added since the order was saved goes where the page puts it, not to the bottom
+  if(ord.length)[...c.querySelectorAll(".blk")].forEach((b,i,a)=>{const k=b.dataset.blk;if(!ord.includes(k))ord.splice(i?ord.indexOf(a[i-1].dataset.blk)+1:0,0,k);});
   if(ord.length){const pos=new Map(ord.map((k,i)=>[k,i]));
     [...c.querySelectorAll(".blk")].sort((a,b)=>(pos.has(a.dataset.blk)?pos.get(a.dataset.blk):1e6)-(pos.has(b.dataset.blk)?pos.get(b.dataset.blk):1e6))
       .forEach(b=>c.insertBefore(b,anchor));}
@@ -830,6 +860,126 @@ function derivedAppr(name){
   if(span<1) return null;
   return {w5:{from:h[i0],to:h[h.length-1],from_year:D.years[i0],
               to_year:D.years[h.length-1],span_years:span}};
+}
+
+/* ── Price by date and mileage ──
+   Each dot is one Bring a Trailer sale, shaded by its odometer; each line is what a car with that many
+   miles sold for through time. sales.json is written by scripts/bat_refresh.py on every refresh, and the
+   lines come from scripts/valuation.py, the code behind the Value column, so a line ends on the value the
+   table shows for that mileage. Nothing here is typed in: cars, mileages, ranges and axes follow the data. */
+const DM={ramp:[["#EDF5FF","#69A8FF","#2C5FA9"],["#FFEDEA","#FF796B","#A63A2F"]],none:"#7d8a9c",win:120,min:4,sel:null};
+const dmDay=()=>Math.floor(Date.now()/864e5);
+const dmDate=d=>new Date(d*864e5).toLocaleDateString("en-US",{timeZone:"UTC",year:"numeric",month:"short",day:"numeric"});
+const dmUsd=v=>v>=1e6?"$"+(v/1e6).toFixed(2)+"M":"$"+Math.round(v/1000)+"k";
+const dmUrl=p=>/^listing\/[\w%.~-]+\/?$/.test(p||"")?"https://bringatrailer.com/"+p:null;
+function dmMix(a,b,t){const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=h(a),y=h(b);return "rgb("+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(",")+")";}
+function dmShade(ramp,m,sc){
+  if(m==null||!sc) return DM.none;
+  const t=Math.max(0,Math.min(1,Math.log(Math.max(250,m)/sc.lo)/Math.log(sc.hi/sc.lo)));
+  return t<.5?dmMix(ramp[0],ramp[1],t*2):dmMix(ramp[1],ramp[2],t*2-1);
+}
+function dmMedian(sales,end){   // plain running median, for a car whose mileage does not explain its prices
+  const out=[]; if(!sales.length) return out;
+  for(let d=sales[0].d;d<=end;d+=7){
+    const w=sales.filter(s=>s.d>d-DM.win&&s.d<=d).map(s=>s.p).sort((a,b)=>a-b), n=w.length;
+    out.push({x:d,y:n>=DM.min?(w[(n-1)>>1]+w[n>>1])/2:null});
+  }
+  return out;
+}
+function dmCar(name){   // unpack one car once
+  const c=DM.D.cars[name]; if(c.un) return c.un;
+  const sales=c.sales.map((s,i)=>({d:s[0],p:s[1],m:s[2],t:s[3],u:dmUrl(s[4]),e:(c.curve.exp||[])[i]||null,car:name})), end=Math.floor(c.now/86400), k=c.curve;
+  const lines=k.ok?Object.keys(k.lines).map(Number).sort((a,b)=>a-b).map(m=>({m,pts:k.lines[m].map((v,i)=>({x:end-i*k.step,y:v})).reverse()})):[{m:null,pts:dmMedian(sales,end)}];
+  return c.un={sales,lines,k,end};
+}
+function dmTicksX(lo,hi,w){
+  const want=Math.max(2,Math.floor(w/48)), days=hi-lo, step=[1,2,3,6,12,24,60].find(k=>days/30.4/k<=want)||120, out=[], y0=new Date(lo*864e5).getUTCFullYear();
+  for(let m=0;m<2400;m+=Math.min(step,12)){const y=y0+Math.floor(m/12), d=Date.UTC(y,m%12,1)/864e5; if(d>hi)break;
+    if(d>=lo&&(step<=12||y%(step/12)===0))out.push({value:d,label:m%12===0?String(y):new Date(d*864e5).toLocaleDateString("en-US",{timeZone:"UTC",month:"short"})});}
+  return out;
+}
+function dmTicksY(lo,hi,h){const raw=(hi-lo)/Math.max(3,Math.min(8,h/46)), m=Math.pow(10,Math.floor(Math.log10(raw))), st=[1,2,2.5,5,10].map(k=>k*m).find(k=>k>=raw*.999), out=[];
+  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-6;v+=st)out.push({value:v}); return out;}
+const dmFont="600 11.5px -apple-system,BlinkMacSystemFont,sans-serif", dmName=(m,p)=>(m==null?"median":fmtMi(m)+(narrow()?"":" mi"))+(p==null?"":" "+dmUsd(p));
+const dmEnds={id:"dmEnds",afterDatasetsDraw(ch){   // name each line where it stops; labels never overlap
+  const a=ch.chartArea,c=ch.ctx,L=[];
+  ch.data.datasets.forEach((ds,i)=>{ if(!ds.dm) return; const el=ch.getDatasetMeta(i).data; let j=ds.data.length-1;
+    while(j>=0&&(ds.data[j].y==null||ds.data[j].x<ch.scales.x.min))j--; if(j<0) return;
+    const p=ds.data[j], old=p.x<ch.scales.x.max-75; L.push({x:el[j].x,y:el[j].y,c:ds.borderColor,t:dmName(ds.dm.m,old?null:p.y),old}); });
+  c.save(); c.font=dmFont; c.textBaseline="middle";
+  L.forEach(l=>{c.beginPath();c.arc(l.x,l.y,4.5,0,7);c.fillStyle=l.c;c.fill();c.lineWidth=2;c.strokeStyle="#0f1826";c.stroke();});
+  const now=L.filter(l=>!l.old).sort((p,q)=>p.y-q.y); let prev=-99; now.forEach(l=>{l.ly=Math.max(l.y,prev+15);prev=l.ly;});
+  let max=a.bottom-6; [...now].reverse().forEach(l=>{l.ly=Math.min(l.ly,max);max=l.ly-15;});
+  c.fillStyle="#eef3fb"; now.forEach(l=>{c.strokeStyle=l.c;c.lineWidth=1;c.globalAlpha=.5;c.beginPath();c.moveTo(l.x+6,l.y);c.lineTo(a.right+8,l.ly);c.stroke();c.globalAlpha=1;c.fillText(l.t,a.right+11,l.ly);});
+  let up=[]; L.filter(l=>l.old).sort((p,q)=>q.y-p.y).forEach(l=>{const w=c.measureText(l.t).width, x=Math.min(l.x+8,a.right-w); let y=l.y-10; up.forEach(u=>{if(Math.abs(u[0]-x)<60&&u[1]-y<15)y=u[1]-15;}); up.push([x,y]); c.fillText(l.t,x,y);});
+  if(DM.sel&&DM.sel.car===ch.$car){const x=ch.scales.x.getPixelForValue(DM.sel.d),y=ch.scales.y.getPixelForValue(DM.sel.p);
+    if(x>=a.left&&x<=a.right){c.beginPath();c.arc(x,y,9,0,7);c.lineWidth=2;c.strokeStyle="#ffc15e";c.stroke();}}
+  c.restore(); }};
+function dmPick(s){
+  DM.sel=s; const el=$("#dmPick"); el.textContent="";
+  if(!s){el.textContent="Tap a dot to see that sale.";}
+  else{
+    const add=(t,x,o)=>{const n=document.createElement(t);n.textContent=x;Object.assign(n,o||{});el.append(n);return n;};
+    add("b",fmtUsd(s.p)); el.append(" · "+dmDate(s.d)+" · "+(s.m==null?"mileage not listed":s.m.toLocaleString("en-US")+" miles")); add("div",s.t);
+    if(s.e){const o=Math.round((s.p/s.e-1)*100); add("div","Other sales put a car with those miles at about "+dmUsd(s.e)+" then, so this one was "+(o?Math.abs(o)+"% "+(o>0?"above":"below"):"right on it")+".",{className:"sub"});}
+    if(s.u) add("a","Open this sale \u2197",{href:s.u,target:"_blank",rel:"noopener noreferrer"});
+  }
+  Object.keys(charts).filter(k=>/^dm\d/.test(k)).forEach(k=>charts[k].draw());
+}
+function dmDraw(){
+  Object.keys(charts).filter(k=>/^dm\d/.test(k)).forEach(k=>{charts[k].destroy();delete charts[k];});
+  const names=[$("#dmA").value,$("#dmB").value].filter((n,i,a)=>n&&a.indexOf(n)===i), cars=names.map(dmCar), grid=$("#dmGrid"); grid.textContent="";
+  const today=Math.max(dmDay(),...cars.map(c=>c.end)), first=Math.min(...cars.map(c=>c.sales[0].d)), x1=today+5, x0=Math.max(first-15,DM.span?today-DM.span*365.25:-1e9);
+  // both cars share one price scale and one time scale, so they can be compared by eye
+  const inView=x=>cars.flatMap(c=>[...c.sales.filter(s=>s.d>=x).map(s=>s.p),...c.lines.flatMap(l=>l.pts.filter(p=>p.y!=null&&p.x>=x).map(p=>p.y))]);
+  const seen=inView(x0), ys=seen.length?seen:inView(-1e9);
+  const lo=Math.min(...ys), hi=Math.max(...ys), pad=Math.max((hi-lo)*.08,hi*.01), y0=Math.max(0,lo-pad), y1=hi+pad;
+  const pen=document.createElement("canvas").getContext("2d"); pen.font=dmFont;   // room on the right for the longest line name, the same on both graphs
+  const right=14+Math.ceil(Math.max(...cars.flatMap(c=>c.lines.map(l=>pen.measureText(dmName(l.m,(l.pts.filter(p=>p.y!=null).pop()||{y:0}).y)).width))));
+  cars.forEach((c,i)=>{
+    const ramp=DM.ramp[i], k=c.k, sc=k.scale, box=document.createElement("div"), e=(D.cars[names[i]]||{}).est; box.className="chartbox";
+    const cap=!c.sales.some(s=>s.d>=x0)?"No sales in this period. Try a longer one.":k.ok?"Twice "+fmtMi(k.mid)+" miles: about "+Math.round(k.twice*100)+"% less. The estimates typically miss a sale by "+Math.round(k.miss*100)+"%."
+        +(e&&D.valuation&&D.valuation.adopted?" The table's "+fmtk(e.value)+" is this estimate at "+e.miles.toLocaleString("en-US")+" miles.":"")
+      :k.tested?"Knowing the mileage does not clearly improve the estimate for this car, so the line is the plain "+DM.win+"-day median."
+      :"Too few recent sales that list a mileage for mileage lines ("+k.n_miles+" on file).";
+    box.innerHTML='<div class="dmhead"><b>'+escH(names[i])+'</b>'+(sc?'<span class="dmramp">'+fmtMi(+sc.lo.toPrecision(2))+'<i style="background:linear-gradient(90deg,'+ramp.join(",")+')"></i>'+fmtMi(+sc.hi.toPrecision(2))+' mi</span>':'')
+      +'</div><p class="dmcap">'+escH(cap)+'</p><div class="chartwrap"><canvas role="img" aria-label="'+escH(names[i])+': sale prices by date, shaded by mileage"></canvas></div>';
+    grid.append(box);
+    const ds=c.lines.filter(l=>l.pts.some(p=>p.y!=null)).map(l=>{const col=l.m==null?ramp[1]:dmShade(ramp,l.m,sc);
+      return {dm:l,data:l.pts,showLine:true,borderColor:col,backgroundColor:col,borderWidth:2.4,pointRadius:0,pointHitRadius:0,pointHoverRadius:0,tension:0,spanGaps:false,order:1};});
+    ds.push({data:c.sales.map(s=>({x:s.d,y:s.p,s})),pointBackgroundColor:c.sales.map(s=>dmShade(ramp,s.m,sc)),pointBorderColor:"#0f1826",pointBorderWidth:1,pointRadius:4.2,pointHoverRadius:6.5,pointHitRadius:10,order:2});
+    const ch=charts["dm"+i]=new Chart(box.querySelector("canvas"),{type:"scatter",data:{datasets:ds},plugins:[dmEnds],
+      options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right,top:8}},interaction:{mode:"nearest",intersect:true},
+        onClick:(ev,els)=>{const h=els.find(z=>ds[z.datasetIndex].data[z.index].s); if(h) dmPick(ds[h.datasetIndex].data[h.index].s);},
+        onHover:(ev,els)=>{ev.native.target.style.cursor=els.length?"pointer":"";},
+        plugins:{legend:{display:false},tooltip:{displayColors:false,filter:(z,j)=>j===0,callbacks:{title:()=>"",
+          label:z=>{const s=z.raw.s; return s?[fmtUsd(s.p)+" · "+(s.m==null?"mileage not listed":s.m.toLocaleString("en-US")+" mi"),dmDate(s.d)].concat(s.e?["others say about "+dmUsd(s.e)]:[]):"";}}}},
+        scales:{x:{type:"linear",min:x0,max:x1,afterBuildTicks:a=>{a.ticks=dmTicksX(x0,x1,a.chart.width-right-55);},ticks:{autoSkip:false,maxRotation:0,callback:(v,j,t)=>t[j].label},grid:{display:false}},
+          y:{min:y0,max:y1,afterBuildTicks:a=>{a.ticks=dmTicksY(y0,y1,a.chart.height-40);},ticks:{autoSkip:false,callback:v=>v>=1e6?"$"+(v/1e6).toFixed(2).replace(/0$/,"")+"M":"$"+(v%1000?(v/1000).toFixed(1):v/1000)+"k"}}}}});
+    ch.$car=names[i];
+  });
+  const rows=cars.flatMap(c=>c.sales).sort((a,b)=>b.d-a.d);
+  $("#dmSum").textContent="List all "+rows.length+" sales";
+  $("#dmList").innerHTML="<thead><tr><th>Sale</th><th>Date</th><th>Miles</th><th>Price</th></tr></thead><tbody>"+rows.map(s=>"<tr><td>"+(s.u?'<a href="'+s.u+'" target="_blank" rel="noopener noreferrer">'+escH(s.t)+"</a>":escH(s.t))
+    +"</td><td>"+dmDate(s.d)+"</td><td>"+(s.m==null?"\u2014":s.m.toLocaleString("en-US"))+"</td><td>"+fmtUsd(s.p)+"</td></tr>").join("")+"</tbody>";
+  const up=Math.min(...names.map(n=>DM.D.cars[n].now));
+  $("#dmNote").textContent="Bring a Trailer hammer prices, as paid (not adjusted for inflation or the toggles above). Paler dots have fewer miles; gray dots list none. A line only runs where cars with similar miles sold. "
+    +"Sales read "+new Date(up*1000).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"})+".";
+  dmPick(DM.sel&&names.includes(DM.sel.car)?DM.sel:null);
+  try{localStorage.setItem("cvMile",JSON.stringify({a:names[0],b:names[1]||"",span:DM.span}));}catch(e){}
+}
+async function initMileage(){
+  const r=await fetch("sales.json?_="+encodeURIComponent(D.updated||Date.now())); if(!r.ok) return;
+  DM.D=await r.json();
+  const names=carList().filter(n=>DM.D.cars[n]&&DM.D.cars[n].curve&&DM.D.cars[n].sales.length>=2).sort((a,b)=>a.localeCompare(b)); if(!names.length) return;
+  let s={}; try{s=JSON.parse(localStorage.getItem("cvMile")||"{}")||{};}catch(e){}
+  const pick=(v,d)=>names.includes(v)?v:names.includes(d)?d:null, opt=n=>"<option>"+escH(n)+"</option>";
+  $("#dmA").innerHTML=names.map(opt).join(""); $("#dmB").innerHTML='<option value="">nothing</option>'+names.map(opt).join("");
+  $("#dmA").value=pick(s.a,"Ferrari 458 Italia")||names[0]; $("#dmB").value=s.b===""?"":pick(s.b,"Ferrari 458 Spider")||"";
+  DM.span=[0,1,3,5].includes(s.span)?s.span:3;
+  document.querySelectorAll("#dmSpan button").forEach(b=>b.classList.toggle("on",+b.dataset.v===DM.span));
+  $("#dmA").onchange=$("#dmB").onchange=dmDraw; bindSeg("#dmSpan",v=>{DM.span=+v;dmDraw();});
+  $("#dmBlk").style.display=""; dmDraw();
 }
 
 /* Column set. `key` doubles as the sort key; `num` right-aligns. */

@@ -238,3 +238,107 @@ def backtest(sales_by_car, start_ts, min_prior=8):
             "new_median_pct": pc(e_new, statistics.median), "new_mean_pct": pc(e_new, statistics.mean),
             "blind_median_pct": pc(e_blind, statistics.median), "blind_mean_pct": pc(e_blind, statistics.mean),
             "band_cover_pct": round(100.0 * cover / n, 1)}
+
+
+# ---- price by date AND mileage (the dashboard's plot, and ~/Downloads/draw_tracker_plots.py) ----
+CURVE_MIN = 12           # sales that state a mileage before mileage lines are drawn
+CURVE_GAIN = 0.97        # ... and knowing the mileage must cut the mean miss by at least 3%
+ROUND_MILES = [250, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 25000, 30000,
+               40000, 50000, 60000, 75000, 100000, 150000, 200000]
+
+
+def level_at(sold, ts, miles, gamma, skip=None):
+    """Price level at `miles` around time `ts`: estimate()'s weighted median, but
+    with sales on BOTH sides of the date, so a line through the past does not lag
+    the market. At `ts` = now there are no later sales, and this IS estimate().
+    Returns (value, half-life used)."""
+    adj = []
+    for i, s in enumerate(sold):
+        if i != skip:
+            f = gamma * (lm(miles) - lm(s["odo"])) if (miles is not None and s.get("odo") is not None) else 0.0
+            adj.append((math.log(s["price"]) + f, abs(ts - s["ts"]) / DAY))
+    hl = HALF_LIFE
+    while True:
+        pairs = [(v, 0.5 ** (age / hl)) for v, age in adj]
+        sw, sq = sum(w for _, w in pairs), sum(w * w for _, w in pairs)
+        if (sq > 0 and sw * sw / sq >= MIN_NEFF) or hl >= MAX_HALF_LIFE:
+            break
+        hl *= 1.5
+    mu = wquantile(pairs, 0.5)
+    return (math.exp(mu) if mu is not None else None), hl
+
+
+def mileage_scale(sold, now):
+    """Round mileages that get a line (near the 20th, 50th and 85th percentile of
+    the last three years' sales) and the 5-95% range the dot shading spans."""
+    sold = [s for s in sold if s["ts"] <= now]
+    odos = [s["odo"] for s in sold if s.get("odo") is not None and now - s["ts"] <= 3 * YEAR]
+    if len(odos) < CURVE_MIN:
+        odos = [s["odo"] for s in sold if s.get("odo") is not None]
+    if not odos:
+        return None
+    odos = sorted(max(ROUND_MILES[0], o) for o in odos)
+
+    def q(f):
+        p = (len(odos) - 1) * f
+        i = int(p)
+        return odos[i] + (odos[min(i + 1, len(odos) - 1)] - odos[i]) * (p - i)
+    lo, hi = q(0.05), q(0.95)
+    if hi / lo < 3:
+        c = math.sqrt(lo * hi)
+        lo, hi = c / 1.75, c * 1.75
+    levels = []
+    for f in (0.2, 0.5, 0.85):
+        m = min(ROUND_MILES, key=lambda r: abs(math.log(r / q(f))))
+        if not levels or m / levels[-1] >= 1.45:
+            levels.append(m)
+    return {"lo": round(lo), "hi": round(hi), "levels": levels}
+
+
+def mileage_curves(sold, now, scale=None, step=7):
+    """Price by date and mileage for one car, packed for a page to draw.
+
+    `scale` is mileage_scale()'s answer (pass one made from several cars to give
+    them the same lines). In the result, `lines` maps a mileage to whole dollars
+    every `step` days going back from `now`, None where no similar car (0.4x to
+    2.5x the miles) sold around then. `exp` gives, for each sale in the order it
+    came in, what the other sales say it should have fetched at its mileage.
+
+    `ok` is a live check on whether to draw one line per mileage: every sale of
+    the last three years is hidden in turn and estimated from the others, with
+    and without its mileage. Knowing the mileage must cut the mean miss and not
+    raise the typical one. When it does not, `lines` and `exp` stay empty."""
+    scale = scale or mileage_scale(sold, now)
+    order = sorted((i for i, s in enumerate(sold) if s["ts"] <= now and s["price"] > 0), key=lambda i: sold[i]["ts"])
+    use = [sold[i] for i in order]
+    known = [i for i, s in enumerate(use) if s.get("odo") is not None]
+    recent = [i for i in known if now - use[i]["ts"] <= 3 * YEAR]
+    out = {"ok": False, "tested": False, "n": len(use), "n_miles": len(known), "scale": scale, "step": step, "lines": {}, "exp": []}
+    if len(known) < CURVE_MIN or len(recent) < 8:
+        return out
+    g = elasticity(use, now)
+    exp = {i: level_at(use, use[i]["ts"], use[i]["odo"], g, i)[0] for i in known}
+    miss = [abs(exp[i] / use[i]["price"] - 1) for i in recent]
+    blind = [abs(level_at(use, use[i]["ts"], None, 0.0, i)[0] / use[i]["price"] - 1) for i in recent]
+    mid = scale["levels"][len(scale["levels"]) // 2]
+    out.update(tested=True, gamma=round(g, 3), miss=round(statistics.median(miss), 3), blind=round(statistics.median(blind), 3),
+               mid=mid, twice=round(1 - math.exp(g * (lm(2 * mid) - lm(mid))), 3),
+               ok=(g < 0 and statistics.mean(miss) < CURVE_GAIN * statistics.mean(blind)
+                   and statistics.median(miss) <= 1.02 * statistics.median(blind)))
+    if not out["ok"]:
+        return out
+    out["exp"] = [None] * len(sold)
+    for i in known:
+        out["exp"][order[i]] = round(exp[i])
+    for m in scale["levels"]:
+        near = [use[i]["ts"] for i in known if m / 2.5 <= max(ROUND_MILES[0], use[i]["odo"]) <= m * 2.5]
+        line = []
+        for k in range(int((now - use[0]["ts"]) // (step * DAY)) + 1):
+            t = now - k * step * DAY
+            v, hl = level_at(use, t, m, g)
+            line.append(round(v) if near and min(abs(t - x) for x in near) <= max(183.0, 2 * hl) * DAY else None)
+        while line and line[-1] is None:
+            line.pop()
+        if any(v is not None for v in line):
+            out["lines"][str(m)] = line
+    return out

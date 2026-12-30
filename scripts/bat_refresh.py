@@ -48,6 +48,7 @@ DRIVEN_BAND = (30000, 50000)
 # data.json so a run only fetches new listings. A null value means the page
 # states no mileage (TMU) and is not re-fetched.
 ODO_CACHE = os.path.join(ROOT, "scripts", "odometer_cache.json")
+SALES_JSON = os.path.join(ROOT, "sales.json")      # every sale + mileage lines, for the page's date/mileage graph
 # Equipment flags read from each listing page's Listing Details, for cars whose
 # spec turns on options BaT titles do not always name (the Z06's high wing).
 # Keyed by listing URL -> list of matched page_exclude patterns ([] = clean).
@@ -1082,6 +1083,37 @@ def apply_valuation(d, sales, now, log):
                 dv["est_miles"] = DRIVEN_MILES
 
 
+def write_sales(d, sales, now, log):
+    """sales.json: each car's individual sales and its mileage lines, computed by
+    the same valuation.py as the headline value, so the graph and the table agree.
+    A car whose scrape failed this run keeps its last good entry."""
+    try:
+        with open(SALES_JSON) as f:
+            old = json.load(f)["cars"]
+    except (OSError, ValueError, KeyError, TypeError):
+        old = {}
+    cars, fresh = {}, 0
+    for name in d["cars"]:
+        if name in sales:
+            sold = sorted(sales[name][0], key=lambda s: s["ts"])
+            cars[name] = {
+                "now": int(now),
+                "sales": [[int(s["ts"] // 86400), round(s["price"]), s.get("odo"), s["title"],
+                           s["url"].replace("https://bringatrailer.com/", "")] for s in sold],
+                "curve": valuation.mileage_curves(sold, now, step=14)}
+            fresh += 1
+        elif name in old:
+            cars[name] = old[name]
+    if not cars:
+        raise ValueError("no sales to publish")
+    tmp = SALES_JSON + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump({"updated": d["updated"], "cars": cars}, f, separators=(",", ":"), allow_nan=False)
+    os.replace(tmp, SALES_JSON)
+    log.append(f"sales.json: {sum(len(c['sales']) for c in cars.values())} sales, {len(cars)} cars, "
+               f"{fresh} fresh, {sum(bool(c['curve']['ok']) for c in cars.values())} with mileage lines")
+
+
 def rebase_proj(car, n):
     """Base-case projection compounding from today's value at the car's own
     base rate. The four value-only cars kept a hand-entered path whose first
@@ -1587,6 +1619,10 @@ def main():
     ny, nc = write_csv(csv_series)
     log.append(f"{CSV_NAME}: {ny}y x {nc} cars")
     d["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    try:
+        write_sales(d, sales, now, log)
+    except Exception as e:          # the graph's file must never cost the run its data
+        log.append(f"sales.json: FAILED ({type(e).__name__}: {e}) - last good file kept")
     d["bat_status"] = " | ".join(log)
     with open(DATA, "w") as f:
         json.dump(d, f, indent=1)

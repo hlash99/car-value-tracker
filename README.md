@@ -18,6 +18,9 @@ cars from `data.json`, so no number is hard-coded here.
 - `data.json` holds all values. The original cars' 2026 figures are Cars.com nationwide asking medians
   cross-checked against recent Bring a Trailer sold results; the adopted value leans to sold/transaction
   levels. The other cars are Bring a Trailer sold medians (`scripts/bat_refresh.py`).
+- `sales.json` holds every Bring a Trailer sale plus the lines of the "Price by date and mileage" graph. `bat_refresh.py` writes it
+  with `scripts/valuation.py`, the code behind the Value column, so the graph and the table agree. `~/Downloads/draw_tracker_plots.py`
+  uses the same functions for the local tracker page.
 - `.github/workflows/refresh.yml` runs `scripts/refresh.py` (Cars.com), `scripts/bat_refresh.py`
   (BaT sold) and `scripts/bench_refresh.py` (AAPL / S&P total return) twice daily and on demand. It is
   **best-effort**: if a source blocks the CI runner, each car keeps its last-good value and the status
